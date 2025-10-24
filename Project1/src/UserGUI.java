@@ -182,7 +182,7 @@ public class UserGUI implements ActionListener {
         shuffle = new VarHolder<>(true);
         
         frame = new JFrame();
-        frame.setSize(416, 412); //I think good :)
+        frame.setSize(416, 432); //I think good :)
         frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         frame.setLayout(null);
         frame.setTitle("4801 - Voting System GUI");
