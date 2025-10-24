@@ -1,4 +1,4 @@
-import com.formdev.flatlaf.*;
+//import com.formdev.flatlaf.*;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -177,7 +177,7 @@ public class UserGUI implements ActionListener {
      * constructor, handles GUI creation
      */
     public UserGUI(){
-        FlatIntelliJLaf.setup(); //setup look&feel
+//        FlatIntelliJLaf.setup(); //setup look&feel
 
         shuffle = new VarHolder<>(true);
         
