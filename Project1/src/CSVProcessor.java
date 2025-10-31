@@ -2,9 +2,7 @@ import java.util.ArrayList;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+
 
 /**
  * CSVProcessor is a small utility to load election data from a CSV-style file.
@@ -17,7 +15,8 @@ import java.util.Map;
  *   integer ranks (1 = top preference) or are left empty.
  *
  * The processor builds two lists:
- * - candidates: parsed Candidate objects (order preserved)
+ * - candidates: parsed Candidate objects (order preserved). NOTE: for multiple files the processor
+ *    ensures no duplicate candidates and that all files share the same candidate set
  * - ballots: parsed Ballot objects where each Ballot stores a list of
  *    candidate indices in preference order (0-based)
  */
@@ -55,10 +54,12 @@ public class CSVProcessor {
     }
 
     /**
-     * Clear the internal list of file paths queued for processing.
+     * Clear the internal list of files (also clears candidates and ballots).
      */
     public void clearFiles() {
         fileNames.clear();
+        candidates.clear();
+        ballots.clear();
     }
 
     /**
@@ -109,9 +110,27 @@ public class CSVProcessor {
         }
     }
 
+    /**
+     * Find a candidate by name and party in the existing list.
+     * @return index of matching candidate, or -1 if not found
+     */
+    private int findCandidate(String name, String party) {
+        for (int i = 0; i < candidates.size(); i++) {
+            Candidate c = candidates.get(i);
+            if (c.getName().equals(name) && c.getParty().equals(party)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
     private void parseCandidatesLine(String line) {
         line = line.trim();
         String[] parts = line.split("\\],\\[");
+
+        // Track which candidates we've seen in this file
+        boolean[] seen = new boolean[candidates.size()];
+        
         for (int i = 0; i < parts.length; i++) {
             String part = parts[i].trim();
             // Remove leading '[' from first part and trailing ']' from last part
@@ -122,7 +141,28 @@ public class CSVProcessor {
             if (commaIdx <= 0) continue; 
             String name = part.substring(0, commaIdx).trim();
             String party = part.substring(commaIdx + 1).trim();
-            candidates.add(new Candidate(party, name));
+            
+            int existingIdx = findCandidate(name, party);
+            if (existingIdx >= 0) {
+                // Mark this candidate as seen in current file
+                seen[existingIdx] = true;
+            } else {
+                candidates.add(new Candidate(party, name));
+            }
+        }
+        
+        // Verify all existing candidates were seen (if any exist)
+        // This ensures we don't mix different candidate sets
+        if (!candidates.isEmpty()) {
+            for (int i = 0; i < seen.length; i++) {
+                if (!seen[i]) {
+                    throw new IllegalStateException(
+                        "Missing candidate in new file: " + 
+                        candidates.get(i).getName() + " (" + 
+                        candidates.get(i).getParty() + ")"
+                    );
+                }
+            }
         }
     }
 
