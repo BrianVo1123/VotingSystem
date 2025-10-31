@@ -7,7 +7,8 @@ public class Ballot {
     private int currentPreferenceIndex; 
     private int count;
      /**
-     * @brief Construction
+     * @brief Construction.
+     * @param rankings The list of candidate rankings associated with this ballot.
      */
     public Ballot(List<Integer> rankings) { 
         this.ballotID = count;
@@ -17,45 +18,50 @@ public class Ballot {
         this.currentPreferenceIndex = -1;        
     }
      /**
-     * @brief Get ranking list
+     * @brief Get ranking list.
+     * @return The list of rankings for this ballot.
      */
     public List<Integer>  getRankings() { 
         return rankings;
     }
      /**
      * @brief Set the new rankings lists. 
+     * @return The new list of rankings for this ballot.
      */
     public void setRankings(List<Integer>  rankings){
         this.rankings = rankings;
     }
      /**
-     * @brief Get BallotID
+     * @brief Get BallotID.
+     * @return The ballot ID.
      */
     public int getBallotID() {
         return ballotID;
     }
      /**
-     * @brief Get ShuffleID
+     * @brief Get ShuffleID.
+     * @return The shuffle ID.
      */
     public int getShuffleID() { 
         return shuffleID;
     }
     /**
-     * @brief Get the current preference index
+     * @brief Get the current preference index.
+     * @return The current preference index. 
      */
     public int getCurrentPreferenceIndex(){ 
         return currentPreferenceIndex;
     }
      /**
      * @brief Set the current preference index 
-     * @param currentPreferenceIndes The current preference index
+     * @param currentPreferenceIndes The new  current preference index to set.
      */
     public void setCurrentPreferenceIndex(int currentPreferenceIndex){ 
         this.currentPreferenceIndex = currentPreferenceIndex;
     }
 
      /**
-     * @brief Get the next preference index at the current index
+     * @brief Moves the current preference index to the next ranking in the list
      */
 
     public void nextPreferenceIndex(){ 
@@ -64,7 +70,6 @@ public class Ballot {
         if(rankings.contains(i + 1)){
             currentPreferenceIndex = rankings.indexOf(i + 1);
         }
-        return;
     }
     /**
      * @brief Reset the ID when it done

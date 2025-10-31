@@ -5,7 +5,7 @@ import java.util.*;
 public class Plurality extends Election { 
     
     /**
-     * @brief Constructor
+     * @brief Constructs a new Plurality election
      * @param candidates List of candidates
      * @param ballots List of ballots
      * @param numSeats Number of seats available
@@ -15,7 +15,7 @@ public class Plurality extends Election {
     }
      
     /**
-     * @brief Count votes for each candidate
+     * @brief Counts the votes for each candidate based on the first preference on each ballot.
      */
     public void countBallot(){ 
         for(Ballot ballot : ballots){ 
@@ -28,10 +28,13 @@ public class Plurality extends Election {
     }
     
     /**
-     * @brief Sort candidates list based on the ballot size
+     * @brief Sorts the candidate list in descending order based on their vote count.
+     * @return A list of candidates sorted by number from high to low votes
      */
     public List<Candidate> SortedCandidate(){ 
-        
+        Collections.sort(candidate, Collections.reverseOrder()); 
+        return candidate;
+
     }
 
     /**
@@ -39,6 +42,13 @@ public class Plurality extends Election {
      */
     public void displayResult(){ 
         // Print result
+        System.out.println("Total Number of ballots: " + ballots.size());
+        System.out.println("Number of Candidates: " + candidates.size());
+        System.out.println("Number of Seats: " + seats);
+        System.out.print("List of Elected: ");
+        for (Candidate c : electedCandidates) {
+            System.out.print(c.getName() + " (" + c.getVoteCount().size() + " votes) ");
+        }
     }
 
     /**
@@ -46,6 +56,9 @@ public class Plurality extends Election {
      */
     @Override
     public void runElection() {
+        electedCandidates.clear();
+        nonelectedCandidates.clear();
+
         countBallot();
         candidates = SortedCandidate();
         
