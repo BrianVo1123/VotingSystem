@@ -1,72 +1,69 @@
-import java.util.LinkedList;
-import java.util.List;
+import java.util.ArrayList;
 
 /**
- * note: implementing Comparable allows for Collections.sort() usage
+ * Represents a candidate in an election.
+ * Stores the candidate's name, party, current vote count and ballots assigned
+ * to the candidate.
  */
-public class Candidate implements Comparable<Candidate>{
-    private List<Ballot> ballots;
-    private int id;
-    private String name;
+public class Candidate {
+    /** The candidate's party or affiliation. */
     private String party;
-    private static int counter=0;
+    /** The candidate's full/display name. */
+    private String name;
+    /** Current vote count for plurality-style tallies. */
+    private int voteCount;
+    /** Ballots assigned to this candidate. */
+    private ArrayList<Ballot> assignedBallots;
 
     /**
-     * @brief  constructor :)
-     * @param name, contains candidate name
-     * @param party, contains party name
+     * Construct a Candidate.
+     *
+     * @param party party or affiliation (may be empty)
+     * @param name candidate display name
      */
-    public Candidate(String name, String party){
-        this.id = counter++;
-        this.name = name;
+    public Candidate(String party, String name) {
         this.party = party;
-        this.ballots = new LinkedList<>();
-        IdentityTracker.addCandidate(this);
-    }
-
-    /**
-     * @brief constructor :)
-     * @param name, contains candidate name
-     * @param party, contains party name
-     * @param ballots, contains list of ballots, should probably be a deep copy of the list
-     */
-    public Candidate(String name, String party, List<Ballot> ballots){
-        this.id = counter++;
         this.name = name;
-        this.party = party;
-        this.ballots = ballots;
-        IdentityTracker.addCandidate(this);
+        this.voteCount = 0;
+        this.assignedBallots = new ArrayList<>();
     }
 
     /**
-     * @brief compares a candidate to another
-     * @param other, other candidate to compare against
-     * @return returns integer, positive if this candidate has more ballots, negative if other candidate has more, 0 if tied
-     * (returns difference in size)
+     * Get the candidate's party.
+     * @return party string (may be empty)
      */
-    public int compareTo(Candidate other){
-        return ballots.size() - other.getBallots().size();
-    }
-
-    public void addBallot(Ballot b){ //probably good for building candidates 1st round
-        this.ballots.add(b);
-    }
-    public void addBallots(List<Ballot> b){ //probably good for combining candidates in later STV rounds
-        this.ballots.addAll(b);
-    }
-    public List<Ballot> getBallots(){
-        return this.ballots;
-    }
-    public void clearBallots(){ //maybe useful in STV processing
-        this.ballots.clear();
-    }
-    public String getName(){
-        return  name;
-    }
-    public String getParty(){
+    public String getParty() {
         return party;
     }
-    public int getId(){
-        return id;
+
+    /**
+     * Get the candidate's name.
+     * @return candidate name
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Get the current vote count for this candidate.
+     * @return vote count (non-negative)
+     */
+    public int getVoteCount() {
+        return voteCount;
+    }
+
+    /**
+     * Add a ballot to this candidate's assigned ballots.
+     * @param b Ballot to assign
+     */
+    public void addBallot(Ballot b) {
+        assignedBallots.add(b);
+    }
+
+    /**
+     * Increment the candidate's vote count by one.
+     */
+    public void incrementVoteCount() {
+        voteCount++;
     }
 }
