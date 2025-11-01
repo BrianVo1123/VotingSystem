@@ -1,3 +1,5 @@
+package com.example; // For testing
+
 import java.util.*;
 /**
  * @brief Plurality voting system implementation
@@ -11,18 +13,18 @@ public class Plurality extends Election {
      * @param numSeats Number of seats available
      */
     public Plurality(List<Candidate> candidates, List<Ballot> ballots, int numSeats) { 
-        super(candidates, ballots, numSeats);
+        super(candidates, ballots, numSeats, false, "Plurality");
     }
-     
     /**
      * @brief Counts the votes for each candidate based on the first preference on each ballot.
      */
-    public void countBallot(){ 
-        for(Ballot ballot : ballots){ 
-            int index = ballot.getRankings().indexOf(1); //It would only take the value 1.
-            if(index != - 1){
-                Candidate candidate = candidates.get(ballot.getCurrentPreferenceIndex());
+    public void countBallot() {
+        for (Ballot ballot : ballots) {
+            int index = ballot.getRankings().indexOf(1); // first preference
+            if (index != -1 && index < candidates.size()) {
+                Candidate candidate = candidates.get(index);
                 candidate.addBallot(ballot);
+                candidate.incrementVoteCount();
             }
         }
     }
@@ -31,23 +33,23 @@ public class Plurality extends Election {
      * @brief Sorts the candidate list in descending order based on their vote count.
      * @return A list of candidates sorted by number from high to low votes
      */
-    public List<Candidate> SortedCandidate(){ 
-        Collections.sort(candidate, Collections.reverseOrder()); 
-        return candidate;
-
-    }
+    public List<Candidate> SortedCandidate() { 
+        candidates.sort((c1, c2) -> Integer.compare(c2.getVoteCount(), c1.getVoteCount()));
+        return candidates;
+}
 
     /**
      * @brief Display election results
      */
-    public void displayResult(){ 
+    @Override
+    public void displayResults(){ 
         // Print result
         System.out.println("Total Number of ballots: " + ballots.size());
         System.out.println("Number of Candidates: " + candidates.size());
-        System.out.println("Number of Seats: " + seats);
+        System.out.println("Number of Seats: " + numSeats);
         System.out.print("List of Elected: ");
-        for (Candidate c : electedCandidates) {
-            System.out.print(c.getName() + " (" + c.getVoteCount().size() + " votes) ");
+        for (Candidate c : electedList) {
+            System.out.print(c.getName() + " (" + c.getVoteCount() + " votes) ");
         }
     }
 
@@ -56,8 +58,7 @@ public class Plurality extends Election {
      */
     @Override
     public void runElection() {
-        electedCandidates.clear();
-        nonelectedCandidates.clear();
+        electedList.clear();
 
         countBallot();
         candidates = SortedCandidate();
@@ -70,19 +71,19 @@ public class Plurality extends Election {
             for(int j = i + 1; j < candidates.size(); j++){ 
                 Candidate other = candidates.get(j);
 
-                if(candidate.equal(other)){ 
+                if(candidate.getBallots().size() == other.getBallots().size()){ 
                     tiesList.add(other);
                 }
             }
             
             if (tiesList.size() == 1){  
-                electedCandidates.add(candidate);
+                electedList.add(candidate);
             } else { 
-                ties = tieBreaker(tiesList);
-                electedCandidates.add(tiesList.get(0));
+                //ties = tieBreaker(tiesList);
+                electedList.add(tiesList.get(0));
             }
             
-            if(electedCandidates.size() == numSeats){ 
+            if(electedList.size() == numSeats){ 
                 break;
             } 
         }

@@ -1,11 +1,13 @@
-import java.util.List;
+package com.example; // For testing
+import java.util.*;
+
 public class Ballot {
 
     private List<Integer> rankings; 
     private int ballotID;
     private int shuffleID;
     private int currentPreferenceIndex; 
-    private int count;
+    private static int count = 0;
      /**
      * @brief Construction.
      * @param rankings The list of candidate rankings associated with this ballot.
@@ -21,7 +23,7 @@ public class Ballot {
      * @brief Get ranking list.
      * @return The list of rankings for this ballot.
      */
-    public List<Integer>  getRankings() { 
+    public List<Integer> getRankings() { 
         return rankings;
     }
      /**
@@ -74,7 +76,7 @@ public class Ballot {
     /**
      * @brief Reset the ID when it done
      */
-    public void resetCount(){ 
+    public static void resetCount(){ 
         count = 0;
     }
 }
