@@ -77,4 +77,12 @@ public class Ballot {
     public void resetCount(){ 
         count = 0;
     }
+
+    /**
+     * 
+     *For Testing Purposes only 
+     */
+    public void setBallotID(int ballotID) {
+        this.ballotID = ballotID;
+    }
 }

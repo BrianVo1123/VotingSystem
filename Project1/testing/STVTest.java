@@ -1,0 +1,59 @@
+import org.junit.Before;
+import org.junit.Test;
+import static org.junit.Assert.*;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+public class STVTest {
+
+    private List<Candidate> candidates;
+    private List<Ballot> ballots;
+    private STV stv;
+
+    @Before
+    public void setUp() {
+        candidates = new ArrayList<>();
+        candidates.add(new Candidate(0, "Green", "Shana"));
+        candidates.add(new Candidate(1, "Republican", "Jody"));
+        candidates.add(new Candidate(2, "Independent", "Ahmed"));
+        candidates.add(new Candidate(3, "Socialist", "Joe"));
+
+        ballots = new ArrayList<>();
+        ballots.add(new Ballot(Arrays.asList(0, 2, 1)));
+        ballots.add(new Ballot(Arrays.asList(1, 3, 2, 0)));
+        ballots.add(new Ballot(Arrays.asList(2, 0, 1)));
+        ballots.add(new Ballot(Arrays.asList(0)));
+
+        stv = new STV(candidates, ballots, 2, false);
+    }
+
+    @Test
+    public void testCalculateDroop() {
+        int ballotsNum = 3;
+        int numSeats = 2;
+        int calculatedDroop = stv.calculateDroop(ballotsNum, numSeats);
+        int expected = (ballotsNum / (2 + 1)) + 1;
+        assertEquals("Droop quota should be calculated correctly", expected, calculatedDroop);
+    }
+
+    @Test
+    public void testRunElection() {
+        stv.runElection();
+        List<Candidate> elected = stv.getElectedList();
+        List<Candidate> notElected = stv.getNonElectedList();
+
+        assertFalse("Elected list should not be empty", elected.isEmpty());
+        assertFalse("Non-elected list should not be empty", notElected.isEmpty());
+
+        assertEquals("All candidates have been put into a list", candidates.size(), elected.size() + notElected.size());
+        assertEquals("Number of elected candidates should be equal to seats", 2, elected.size());
+
+        assertTrue("Candidate Shana should be on the elected list", elected.stream().anyMatch(c -> c.getName().equals("Shana")));
+        assertTrue("Candidate Ahmed should be on the elected list", elected.stream().anyMatch(c -> c.getName().equals("Ahmed")));
+        assertTrue("Candidate Jody should be on the non-elected list", notElected.stream().anyMatch(c -> c.getName().equals("Jody")));
+        assertTrue("Candidate Joe should be on the non-elected list", notElected.stream().anyMatch(c -> c.getName().equals("Joe")));
+    }
+
+}

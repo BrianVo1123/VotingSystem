@@ -28,11 +28,19 @@ public class STV extends Election {
         electedList.clear();
         nonElectedList.clear();
 
+        List<Ballot> checkedBallots = new ArrayList<>();
+        double requiredRanking = candidates.size() * 0.6;
+        for (Ballot b : ballots) {
+            if (b.getRankings().size() >= requiredRanking) {
+            checkedBallots.add(b);
+        }
+    }
+
         if (shuffleEnabled) {
-            Collections.shuffle(ballots);
+            Collections.shuffle(checkedBallots);
         }
 
-        int droopQuota = calculateDroop();
+        int droopQuota = calculateDroop(checkedBallots.size(), numSeats);
 
         List<Candidate> runningCandidates = new ArrayList<>(candidates);
         List<Ballot> currentElectionB = new ArrayList<>(ballots);
@@ -68,8 +76,9 @@ public class STV extends Election {
         nonElectedList.addAll(runningCandidates);
     }
 
-    public int calculateDroop() {
-        return (ballots.size() / (numSeats + 1)) + 1;
+    public int calculateDroop(int checkedBallots, int numSeats) {
+        int droopQ = (ballots.size() / (numSeats + 1)) + 1;
+        return droopQ;
     }
 
     private void resetVoteCounts(List<Candidate> candidates) {
