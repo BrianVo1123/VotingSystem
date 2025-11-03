@@ -19,17 +19,17 @@ public class CSVProcessorTest {
         processor.addFile(STV_FILE);
         processor.processFiles();
         
-        // Verify candidates
+        //verify candidates
         List<Candidate> candidates = processor.getCandidates();
         assertEquals("Should parse 4 candidates", 4, candidates.size());
         assertEquals("First candidate name", "Shana", candidates.get(0).getName());
         assertEquals("First candidate party", "Green", candidates.get(0).getParty());
         
-        // Verify ballots
+        //verify ballots
         List<Ballot> ballots = processor.getBallotList();
         assertEquals("Should parse 4 ballots", 4, ballots.size());
         
-        // Check first ballot rankings (should be [0, 2] meaning Shana=1st, Ahmed=2nd)
+        //check first ballot rankings (should be [0, 2])
         List<Integer> firstBallotRanks = ballots.get(0).getRankings();
         assertEquals("First ballot should have 2 rankings", 2, firstBallotRanks.size());
         assertEquals("First ballot first choice", 0, (int)firstBallotRanks.get(0));
@@ -42,15 +42,13 @@ public class CSVProcessorTest {
         processor.addFile(PLURALITY_FILE);
         processor.processFiles();
         
-        // Verify candidates (same header as STV)
         List<Candidate> candidates = processor.getCandidates();
         assertEquals("Should parse 4 candidates", 4, candidates.size());
         
-        // Verify ballots
         List<Ballot> ballots = processor.getBallotList();
         assertEquals("Should parse 4 ballots", 4, ballots.size());
         
-        // Each ballot should have exactly one ranking
+        //each ballot should have exactly one ranking
         for (int i = 0; i < ballots.size(); i++) {
             List<Integer> rankings = ballots.get(i).getRankings();
             assertEquals("Plurality ballot should have one ranking", 1, rankings.size());
@@ -66,10 +64,10 @@ public class CSVProcessorTest {
         processor.addFile(PLURALITY_FILE);
         processor.processFiles();
         
-        // Should have candidates from both files
+        //should have candidates from both files
         assertEquals("Should have 4 candidates (same header)", 
                     4, processor.getCandidates().size());
-        // Should have ballots from both files
+        //should have ballots from both files
         assertEquals("Should have 8 total ballots", 
                     8, processor.getBallotList().size());
     }
@@ -85,4 +83,25 @@ public class CSVProcessorTest {
         assertTrue("No ballots after clearing files", 
                   processor.getBallotList().isEmpty());
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    public void testAddFileStoresFileName() {
+        processor.addFile("test1.csv");
+        processor.addFile("test2.csv");
+
+        //using reflection to access private fileNames list
+        try {
+            java.lang.reflect.Field field = CSVProcessor.class.getDeclaredField("fileNames");
+            field.setAccessible(true);
+            List<String> files = (List<String>) field.get(processor);
+
+            assertEquals("Should have 2 files queued", 2, files.size());
+            assertEquals("First file should match", "test1.csv", files.get(0));
+            assertEquals("Second file should match", "test2.csv", files.get(1));
+        } catch (Exception e) {
+            fail("Reflection failed: " + e.getMessage());
+        }
+    }
+
 }
