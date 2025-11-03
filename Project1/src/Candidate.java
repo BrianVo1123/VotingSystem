@@ -1,5 +1,5 @@
 import java.util.ArrayList;
-import java.util.List;
+
 
 /**
  * Represents a candidate in an election.
@@ -53,9 +53,14 @@ public class Candidate {
         return voteCount;
     }
 
-      public List<Ballot> getBallots() {
+    /**
+     * Get the ballot that assigned to this candidate
+     * @return List of ballots assigned to this candidate
+     */
+     public List<Ballot> getBallots() {
         return assignedBallots;
     }
+
 
     /**
      * Add a ballot to this candidate's assigned ballots.

@@ -3,8 +3,6 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
-
-
 /**
  * CSVProcessor is a small utility to load election data from a CSV-style file.
  *
