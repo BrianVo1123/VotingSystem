@@ -1,0 +1,90 @@
+import java.util.*;
+/**
+ * @brief Plurality voting system implementation
+ */
+public class Plurality extends Election { 
+    
+    /**
+     * @brief Constructs a new Plurality election
+     * @param candidates List of candidates
+     * @param ballots List of ballots
+     * @param numSeats Number of seats available
+     */
+    public Plurality(List<Candidate> candidates, List<Ballot> ballots, int numSeats) { 
+        super(candidates, ballots, numSeats, false, "Plurality");
+    }
+    /**
+     * @brief Counts the votes for each candidate based on the first preference on each ballot.
+     */
+    public void countBallot() {
+        for (Ballot ballot : ballots) {
+            int index = ballot.getRankings().indexOf(1); // first preference
+            if (index != -1 && index < candidates.size()) {
+                Candidate candidate = candidates.get(index);
+                candidate.addBallot(ballot);
+                candidate.incrementVoteCount();
+            }
+        }
+    }
+    
+    /**
+     * @brief Sorts the candidate list in descending order based on their vote count.
+     * @return A list of candidates sorted by number from high to low votes
+     */
+    public List<Candidate> SortedCandidate() { 
+        candidates.sort((c1, c2) -> Integer.compare(c2.getVoteCount(), c1.getVoteCount()));
+        return candidates;
+}
+
+    /**
+     * @brief Display election results
+     */
+    @Override
+    public void displayResults(){ 
+        // Print result
+        System.out.println("Total Number of ballots: " + ballots.size());
+        System.out.println("Number of Candidates: " + candidates.size());
+        System.out.println("Number of Seats: " + numSeats);
+        System.out.print("List of Elected: ");
+        for (Candidate c : electedList) {
+            System.out.print(c.getName() + " (" + c.getVoteCount() + " votes) ");
+        }
+    }
+
+    /**
+     * @brief Run the plurality election
+     */
+    @Override
+    public void runElection() {
+        electedList.clear();
+
+        countBallot();
+        candidates = SortedCandidate();
+        
+        for(int i = 0; i < candidates.size(); i++){ 
+            Candidate candidate = candidates.get(i); 
+            List<Candidate> tiesList = new ArrayList<>();
+            tiesList.add(candidate);
+
+            for(int j = i + 1; j < candidates.size(); j++){ 
+                Candidate other = candidates.get(j);
+
+                if(candidate.getBallots().size() == other.getBallots().size()){ 
+                    tiesList.add(other);
+                }
+            }
+            
+            if (tiesList.size() == 1){  
+                electedList.add(candidate);
+            } else { 
+                TieBreaker tieBreaker = new TieBreaker();
+                List<Candidate> tieWinners = tieBreaker.pluralityTieDecider(tiesList, numSeats - electedList.size());
+                electedList.add(tieWinners.get(0));
+            }
+            
+            if(electedList.size() == numSeats){ 
+                break;
+            } 
+        }
+    }
+}

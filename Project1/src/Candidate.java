@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 
+
 /**
  * Represents a candidate in an election.
  * Stores the candidate's name, party, current vote count and ballots assigned
@@ -53,6 +54,15 @@ public class Candidate {
     }
 
     /**
+     * Get the ballot that assigned to this candidate
+     * @return List of ballots assigned to this candidate
+     */
+     public List<Ballot> getBallots() {
+        return assignedBallots;
+    }
+
+
+    /**
      * Add a ballot to this candidate's assigned ballots.
      * @param b Ballot to assign
      */
@@ -65,9 +75,5 @@ public class Candidate {
      */
     public void incrementVoteCount() {
         voteCount++;
-    }
-
-    public String toString(){
-        return String.format("[%s, %s]", name, party);
     }
 }
