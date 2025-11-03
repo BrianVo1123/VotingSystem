@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
 
 
 /**
@@ -75,5 +76,9 @@ public class Candidate {
      */
     public void incrementVoteCount() {
         voteCount++;
+    }
+
+    public String toString(){
+        return String.format("[%s, %s]", this.name, this.party);
     }
 }

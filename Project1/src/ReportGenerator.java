@@ -20,13 +20,25 @@ public class ReportGenerator {
         losers = new LinkedList<>();
         //TODO: setup class
     }
+    public ReportGenerator(List<Candidate> winners, List<Candidate> losers, String electionType, int numSeats){
+        this.winners = winners;
+        this.losers = losers;
+        this.electionType = electionType;
+        this.numSeats = numSeats;
+    }
+
+    public ReportGenerator(Election e){
+        this.winners = e.getElectedList();
+        this.losers = e.getNonElectedList();
+        this.electionType = e.getElectionType();
+        this.numSeats = e.getNumSeats();
+    }
     /**
      * @brief sends report to file at given path
      * @param path String containing path to designated output file
      * @return boolean, true if report was successfully sent, false otherwise
      */
     public boolean sendReport(String path){
-        //TODO: write report to txt file at path
         try {
             File fp = new File(path);
             FileWriter writer = new FileWriter(fp);
@@ -98,25 +110,5 @@ public class ReportGenerator {
         }
         res.append("\n");
         return res.toString();
-    }
-    public static void main(String[] args){
-        ReportGenerator me = new ReportGenerator();
-        LinkedList<Candidate> temp = new LinkedList<>();
-        temp.add(me.getRandomCandidate());
-        me.addWinners(temp);
-        temp.clear();
-        temp.add(me.getRandomCandidate());
-        me.addLosers(temp);
-        me.sendReport("out/test.txt");
-    }
-    private final String[] namesFirst = {"Adam","Brian","Andrei","Najma","Kaden","Brent"};
-    private final String[] namesLast = {"Holden","Vo","Halzanov","Mahamud","Awad","Elison","Sohn"};
-    private final String[] parties = {"Democratic", "Republican", "Independent", "American", "Freedom"};
-    private final Random random = new Random();
-    private Candidate getRandomCandidate(){
-        return new Candidate(
-                parties[random.nextInt(parties.length)],
-                namesFirst[random.nextInt(namesFirst.length)] +" "+ namesLast[random.nextInt(namesLast.length)]
-        );
     }
 }

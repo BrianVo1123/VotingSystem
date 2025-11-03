@@ -7,6 +7,9 @@ import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 import java.awt.*;
 import java.awt.event.*;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedList;
@@ -299,11 +302,12 @@ public class UserGUI implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        this.println(e.getActionCommand());
+//        this.println(e.getActionCommand());
         if(e.getActionCommand().equals("toggleShuffle")){
             this.shuffle.setValue(!shuffle.getValue());
         } else if (e.getActionCommand().equals("generateReport")) {
             exportChooser.setDialogTitle("Save Exported Data");
+            exportChooser.setCurrentDirectory(new File("./"));
             int userSelection = exportChooser.showSaveDialog(null);
             if (userSelection == 1) {
                 return;
@@ -373,15 +377,45 @@ public class UserGUI implements ActionListener {
     private void exportCalled(String path){
         //Note: I believe this path is NOT validated by the GUI's filechooser object, so proceed with caution
         //TODO: handle exporting data
+        if(!this.validateInputs()){
+            return;
+        }
         this.println("Export called! to: " + path); //prints to GUI text display
     }
     private void CalculateWinnerCalled(){
-        //TODO: handle calculating winner
-        /* useful vars:
-            this.shuffle; = shuffle param
-        */
-        this.validateInputs();
-        this.println("Calculate Winner called!"); //prints to GUI text display
+        if(!this.validateInputs()){
+            return;
+        }
+        CSVProcessor processor = new CSVProcessor();
+        for (String fname : this.getFileNames()){
+            processor.addFile(fname);
+        }
+        processor.processFiles();
+        List<Candidate> candidates = processor.getCandidates();
+        List<Ballot> ballots = processor.getBallotList();
+        int numSeats = Integer.parseInt(this.numSeatsInput.getText());
+        Election election;
+        if(this.typeSelector.getSelectedItem().equals("STV")){
+            election = new STV(
+                    candidates,
+                    ballots,
+                    numSeats,
+                    shuffle.getValue(),
+                    "STV"
+            );
+        } else {
+            election = new Plurality(candidates, ballots, numSeats);
+        }
+        election.runElection();
+
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream newOut = new PrintStream(baos);
+        System.setOut(newOut);
+        election.displayResults();
+        System.setOut(originalOut);
+        this.println("-----------------");
+        this.println(baos.toString());
     }
 
     /**
