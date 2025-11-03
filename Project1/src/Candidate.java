@@ -66,4 +66,8 @@ public class Candidate {
     public void incrementVoteCount() {
         voteCount++;
     }
+
+    public String toString(){
+        return String.format("[%s, %s]", name, party);
+    }
 }
