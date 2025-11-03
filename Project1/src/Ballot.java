@@ -1,4 +1,3 @@
-package com.example; // For testing
 import java.util.*;
 
 public class Ballot {

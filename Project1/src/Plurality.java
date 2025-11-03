@@ -1,5 +1,3 @@
-package com.example; // For testing
-
 import java.util.*;
 /**
  * @brief Plurality voting system implementation
@@ -79,8 +77,9 @@ public class Plurality extends Election {
             if (tiesList.size() == 1){  
                 electedList.add(candidate);
             } else { 
-                //ties = tieBreaker(tiesList);
-                electedList.add(tiesList.get(0));
+                TieBreaker tieBreaker = new TieBreaker();
+                List<Candidate> tieWinners = tieBreaker.pluralityTieDecider(tiesList, numSeats - electedList.size());
+                electedList.add(tieWinners.get(0));
             }
             
             if(electedList.size() == numSeats){ 
