@@ -375,22 +375,31 @@ public class UserGUI implements ActionListener {
      *              will end with .txt, enforced by GUI
      */
     private void exportCalled(String path){
-        //Note: I believe this path is NOT validated by the GUI's filechooser object, so proceed with caution
-        //TODO: handle exporting data
-        if(!this.validateInputs()){
+        Election election = CalculateWinnerCalled();
+        if(election == null){
             return;
         }
-        this.println("Export called! to: " + path); //prints to GUI text display
+        ReportGenerator rg = new ReportGenerator(election);
     }
-    private void CalculateWinnerCalled(){
+    private Election CalculateWinnerCalled(){
         if(!this.validateInputs()){
-            return;
+            return null;
         }
-        CSVProcessor processor = new CSVProcessor();
-        for (String fname : this.getFileNames()){
-            processor.addFile(fname);
-        }
-        processor.processFiles();
+        CSVProcessor processor = getCSVProcessor();
+        Election election = getElection(processor);
+
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream newOut = new PrintStream(baos);
+        System.setOut(newOut);
+        election.displayResults();
+        System.setOut(originalOut);
+        this.println("-----------------");
+        this.println(baos.toString());
+        return election;
+    }
+
+    private Election getElection(CSVProcessor processor) {
         List<Candidate> candidates = processor.getCandidates();
         List<Ballot> ballots = processor.getBallotList();
         int numSeats = Integer.parseInt(this.numSeatsInput.getText());
@@ -407,27 +416,21 @@ public class UserGUI implements ActionListener {
             election = new Plurality(candidates, ballots, numSeats);
         }
         election.runElection();
-
-        PrintStream originalOut = System.out;
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        PrintStream newOut = new PrintStream(baos);
-        System.setOut(newOut);
-        election.displayResults();
-        System.setOut(originalOut);
-        this.println("-----------------");
-        this.println(baos.toString());
+        return election;
     }
 
     /**
      * @brief handles processing of csv files, stores data for other functions,
      *          called by CalculateWinnerCalled() or exportCalled()
      */
-    private void ProcessCSVs(){
-        //TODO: handle processing CSV files
-        /* useful vars:
-            this.getFileNames(); -> returns array of fnames (with .csv at the end)
-         */
-        this.validateInputFiles(); //
+    private CSVProcessor getCSVProcessor(){
+        this.validateInputFiles();
+        CSVProcessor processor = new CSVProcessor();
+        for (String fname : this.getFileNames()){
+            processor.addFile(fname);
+        }
+        processor.processFiles();
+        return processor;
     }
 }
 
