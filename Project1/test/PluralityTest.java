@@ -67,9 +67,9 @@ public class PluralityTest {
     @Test
     public void doesCountVotes() {
         plurality.countBallot();
-        assertEquals("James should have 3 votes", 3, candidates.get(0).getBallots().size());
-        assertEquals("Damian should have 2 votes", 2, candidates.get(1).getBallots().size());
-        assertEquals("Boo should have 1 vote", 1, candidates.get(2).getBallots().size());
+        assertEquals("James should have 3 votes", 3, candidates.get(0).getVoteCount());
+        assertEquals("Damian should have 2 votes", 2, candidates.get(1).getVoteCount());
+        assertEquals("Boo should have 1 vote", 1, candidates.get(2).getVoteCount());
     }
 
     @Test
@@ -78,9 +78,9 @@ public class PluralityTest {
         plurality = new Plurality(candidates, ballots, 1);
         plurality.countBallot();
 
-        assertEquals("James should still have 3 votes", 3, candidates.get(0).getBallots().size());
-        assertEquals("Damian should still have 2 votes", 2, candidates.get(1).getBallots().size());
-        assertEquals("Boo should still have 1 vote", 1, candidates.get(2).getBallots().size());
+        assertEquals("James should still have 3 votes", 3, candidates.get(0).getVoteCount());
+        assertEquals("Damian should still have 2 votes", 2, candidates.get(1).getVoteCount());
+        assertEquals("Boo should still have 1 vote", 1, candidates.get(2).getVoteCount());
     }
     
     @Test
@@ -124,5 +124,34 @@ public class PluralityTest {
         
         // Also verify they are different candidates
         assertFalse("Winners should be different candidates", winner1.equals(winner2));
+    }
+    @Test
+   public void testPluralityTieBreakerDisplay() {
+        // Create a tied election scenario
+        List<Candidate> candidates = Arrays.asList(
+            new Candidate("Democrat", "Alice"),
+            new Candidate("Republican", "Bob"),
+            new Candidate("Independent", "Charlie")
+        );
+        
+        List<Ballot> ballots = Arrays.asList(
+            new Ballot(Arrays.asList(1, 2, 3)), // Alice
+            new Ballot(Arrays.asList(1, 3, 2)), // Alice  
+            new Ballot(Arrays.asList(2, 1, 3)), // Bob
+            new Ballot(Arrays.asList(2, 3, 1)), // Bob
+            new Ballot(Arrays.asList(3, 1, 2)), // Charlie
+            new Ballot(Arrays.asList(3, 2, 1))  // Charlie
+        );
+        
+        // Run election - all have 2 votes, tie breaker should decide
+        Plurality plurality = new Plurality(candidates, ballots, 2);
+        plurality.runElection();
+        
+        // Basic assertions
+        assertEquals(2, plurality.getElectedList().size());
+        assertTrue(plurality.getElectedList().get(0).getVoteCount() == 2);
+        
+        System.out.println("Testing tie breaker display:");
+        plurality.displayResults();
     }
 }
