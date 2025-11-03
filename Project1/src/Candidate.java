@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Represents a candidate in an election.
@@ -12,16 +13,19 @@ public class Candidate {
     private String name;
     /** Current vote count for plurality-style tallies. */
     private int voteCount;
+    /** The candidate's assigned Id number */
+    private final int candidateID;
     /** Ballots assigned to this candidate. */
     private ArrayList<Ballot> assignedBallots;
 
     /**
      * Construct a Candidate.
-     *
+     * @param candidateID unique number for this candidate
      * @param party party or affiliation (may be empty)
      * @param name candidate display name
      */
-    public Candidate(String party, String name) {
+    public Candidate(int candidateID, String party, String name) {
+        this.candidateID = candidateID;
         this.party = party;
         this.name = name;
         this.voteCount = 0;
@@ -42,6 +46,14 @@ public class Candidate {
      */
     public String getName() {
         return name;
+    }
+
+   /**
+    * Get the candidate's Id number
+    * @return candidate's Id number
+    */
+    public int getCandidateID() {
+        return candidateID;
     }
 
     /**
@@ -66,4 +78,28 @@ public class Candidate {
     public void incrementVoteCount() {
         voteCount++;
     }
+
+    /**
+     * Reset the candidate's vote count to zero.
+     */
+    public void resetVotes() {
+        voteCount = 0;
+    }
+
+    /**
+     * Get the list of ballots assigned to the candidate.
+     * @return A list of the candidate's assigned ballots
+     */
+     public List<Ballot> getBallots() {
+        return assignedBallots;
+    }
+
+    /**
+     * This method clears all ballots assigned to the candidate.
+     */
+    public void clearBallots() {
+        assignedBallots.clear();
+    }
+
+
 }

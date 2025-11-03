@@ -147,7 +147,7 @@ public class CSVProcessor {
                 // Mark this candidate as seen in current file
                 seen[existingIdx] = true;
             } else {
-                candidates.add(new Candidate(party, name));
+                candidates.add(new Candidate(i, party, name));
             }
         }
         
