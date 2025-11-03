@@ -63,13 +63,16 @@ public class Plurality extends Election {
         
         for(int i = 0; i < candidates.size(); i++){ 
             Candidate candidate = candidates.get(i); 
+            if(electedList.contains(candidate)){
+                continue;
+            }
             List<Candidate> tiesList = new ArrayList<>();
             tiesList.add(candidate);
 
             for(int j = i + 1; j < candidates.size(); j++){ 
                 Candidate other = candidates.get(j);
 
-                if(candidate.getBallots().size() == other.getBallots().size()){ 
+                if(candidate.getVoteCount() == other.getVoteCount()){ 
                     tiesList.add(other);
                 }
             }
@@ -79,7 +82,11 @@ public class Plurality extends Election {
             } else { 
                 TieBreaker tieBreaker = new TieBreaker();
                 List<Candidate> tieWinners = tieBreaker.pluralityTieDecider(tiesList, numSeats - electedList.size());
-                electedList.add(tieWinners.get(0));
+                for(Candidate tieWinner : tieWinners){ 
+                    if(electedList.size() < numSeats){
+                        electedList.add(tieWinner);
+                    }
+                }
             }
             
             if(electedList.size() == numSeats){ 
