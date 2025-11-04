@@ -1,8 +1,10 @@
-Javadoc Documentation
-3Start
+# Javadoc Documentation
+
+## Quick Start
+
 To view the API documentation:
 
+```bash
 # Open the main documentation page
-
-open documentation/index.html
-That's it! The documentation will open in your default web browser.
+open documentation/index.htm
+```
