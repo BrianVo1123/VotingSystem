@@ -2,7 +2,7 @@
 
 ## Structure
 
-- `test/` - Contains test classes and resources
+- `testing/` - Contains test classes and resources
   - `CandidateTest.java` - Unit tests for Candidate class
   - `CSVProcessorTest.java` - Unit tests for CSVProcessor class
   - `stv_sample.csv` - Sample STV election file for testing
@@ -16,7 +16,7 @@
 2. Compile the main classes and tests:
 
 ```bash
-javac -cp .:junit-4.XX.jar Project1/src/*.java Project1/test/*.java
+javac -cp .:junit-4.XX.jar Project1/src/*.java Project1/testing/*.java
 ```
 
 3. Run the tests:
@@ -60,3 +60,21 @@ Replace `junit-4.XX.jar` with your actual JUnit JAR file path.
 - Test Next Preference Index
 - Test Ballot ID Increment and Reset
 - Test Display Ballot ID
+
+### STV Test
+- Correct Droop quota calculation
+- Running election sets elected and non-elected lists properly
+- Validation that all candidates are accounted for after election
+- Check candidate election results
+- Test handling of ballots with varied ranking inputs
+
+### Tie Breaker Test
+- Test plurality tie-breaker with empty input and zero winners
+- Test plurality tie-breaker returns correct number of winners in normal case
+- Test STV tie-breaker handles empty input correctly
+- Test STV tie-breaker correctly identifies candidate to eliminate based on last ballot received
+
+### ElectionTest
+- Basic constructor and getter verification
+- Running election fills elected and non-elected lists correctly based on seat count
+- Basic Test to check elected and non-elected lists post election run
