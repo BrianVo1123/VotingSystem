@@ -1,5 +1,3 @@
-import org.junit.Assert;
-import org.junit.ComparisonFailure;
 import org.junit.Test;
 
 import java.io.File;
@@ -41,8 +39,8 @@ public class ReportGeneratorTest {
         for(int i = 0; i<l; i++){
             losers.add(getRandomCandidate());
         }
-        rg.addWinners(winners);
-        rg.addLosers(losers);
+        rg.setWinners(winners);
+        rg.setLosers(losers);
         rg.setElectionType(types[random.nextInt(2)]);
         rg.setNumSeats(w);
         return rg;
@@ -67,8 +65,8 @@ public class ReportGeneratorTest {
             losers.add(getRandomCandidate());
             losersNames.add(losers.getLast().toString());
         }
-        rg.addWinners(winners);
-        rg.addLosers(losers);
+        rg.setWinners(winners);
+        rg.setLosers(losers);
         String winnerString = String.join(", ", winnersNames);
         String loserString = String.join(", ", losersNames);
         String res = String.format(
@@ -166,8 +164,8 @@ public class ReportGeneratorTest {
                 losers.add(getRandomCandidate());
                 losersNames.add(losers.getLast().toString());
             }
-            rg.addWinners(winners);
-            rg.addLosers(losers);
+            rg.setWinners(winners);
+            rg.setLosers(losers);
             String winnerString = String.join(", ", winnersNames);
             String loserString = String.join(", ", losersNames);
             String res = String.format(
