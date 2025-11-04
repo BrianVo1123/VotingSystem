@@ -13,7 +13,7 @@ public class ReportGenerator {
     private String electionType;
     private int numSeats;
     private final LocalDateTime electionTime = LocalDateTime.now();
-
+    private List<String> distributionReportList = new LinkedList<>();
 
     public ReportGenerator(){
         winners = new LinkedList<>();
@@ -32,6 +32,10 @@ public class ReportGenerator {
         this.losers = e.getNonElectedList();
         this.electionType = e.getElectionType();
         this.numSeats = e.getNumSeats();
+        if (e instanceof STV) {
+            STV stvElection = (STV) e;
+            this.distributionReportList = stvElection.getDistributionReport();
+        }
     }
     /**
      * @brief sends report to file at given path

@@ -1,13 +1,13 @@
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 /**
  * File Name: TieBreaker.java
  * Description: This class is responsible for executing an electronic "fair coin toss"
  * that will determine a winner in the case of a tie.
  * Author: Najma Mahamud, and Adam Holden
  */
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class TieBreaker {
     
@@ -41,23 +41,21 @@ public class TieBreaker {
         }
         
         Candidate candidateToEliminate = null;
-        int maxBallotID = -1;
-        int maxPrefIndex = -1;
+        int latestFirstBallotID = -1;
 
-        // Find candidate with highest BallotID and currentPreferenceIndex (most recently assigned ballot)
         for (Candidate c : tiedCandidates) {
+            int firstBallotID = Integer.MAX_VALUE;
             for (Ballot b : c.getBallots()) {
-                int ballotID = b.getBallotID();
-                int prefIndex = b.getCurrentPreferenceIndex();
-
-                if (ballotID > maxBallotID || (ballotID == maxBallotID && prefIndex > maxPrefIndex)) {
-                    candidateToEliminate = c;
-                    maxBallotID = ballotID;
-                    maxPrefIndex = prefIndex;
+                if (b.getBallotID() < firstBallotID) {
+                firstBallotID = b.getBallotID();
                 }
             }
-        }
 
+            if (firstBallotID > latestFirstBallotID) {
+            latestFirstBallotID = firstBallotID;
+            candidateToEliminate = c;
+            }
+        }
         return candidateToEliminate;
     }
 

@@ -1,5 +1,3 @@
-import java.util.List;
-
 /**
  * File Name: STV.java
  * Description: This class is responsible for executing the STV algorithm. 
@@ -14,6 +12,8 @@ import java.util.List;
  */
 public class STV extends Election {
 
+    private List<String> distributionReportList = new ArrayList<>();
+
     /**
      * @brief Constructs a new STV election object
      * @param candidates List of candidates
@@ -25,18 +25,15 @@ public class STV extends Election {
         super(candidates, ballots, numSeats, shuffleEnabled, "STV");
     }
 
-   @Override
+    /**
+     * @brief Run the STV election
+     */
+    @Override
     public void runElection() {
         electedList.clear();
         nonElectedList.clear();
 
-        List<Ballot> checkedBallots = new ArrayList<>();
-        double requiredRanking = candidates.size() * 0.6;
-        for (Ballot b : ballots) {
-            if (b.getRankings().size() >= requiredRanking) {
-            checkedBallots.add(b);
-        }
-    }
+        List<Ballot> checkedBallots = filterBallots();
 
         if (shuffleEnabled) {
             Collections.shuffle(checkedBallots);
@@ -45,23 +42,16 @@ public class STV extends Election {
         int droopQuota = calculateDroop(checkedBallots.size(), numSeats);
 
         List<Candidate> runningCandidates = new ArrayList<>(candidates);
-        List<Ballot> currentElectionB = new ArrayList<>(ballots);
+        List<Ballot> currentElectionB = new ArrayList<>(checkedBallots);
 
         while (electedList.size() < numSeats && !runningCandidates.isEmpty()) {
-            resetVoteCounts(runningCandidates);
-            distributeBallots(currentElectionB, runningCandidates);
-
-            boolean candidateElected = false;
-            int i = 0;
-            while (i < runningCandidates.size()) {
-                Candidate c = runningCandidates.get(i);
-                if (c.getVoteCount() >= droopQuota) {
-                    electCandidate(c, runningCandidates);
-                    candidateElected = true;
-                    i--;
-                }
-                i++;
+            for (Candidate c : runningCandidates) {
+                c.resetVotes();
             }
+            distributeBallots(currentElectionB, runningCandidates);
+            reportDistribution(runningCandidates);
+
+            boolean candidateElected = checkQuota(runningCandidates, droopQuota);
 
             if (!candidateElected) {
                 Candidate eliminated = eliminateLowestCandidate(runningCandidates);
@@ -78,18 +68,39 @@ public class STV extends Election {
         nonElectedList.addAll(runningCandidates);
     }
 
+    /**
+     * The method calculates the Droop quota for the election.
+     * @param checkedBallots The number of valid ballots.
+     * @param numSeats The number of election seats available.
+     * @return The caluated droop quota for the election.
+     */
     public int calculateDroop(int checkedBallots, int numSeats) {
-        int droopQ = (ballots.size() / (numSeats + 1)) + 1;
+        int droopQ = (checkedBallots / (numSeats + 1)) + 1;
         return droopQ;
     }
 
-    private void resetVoteCounts(List<Candidate> candidates) {
-        for (Candidate c : candidates) {
-            c.resetVotes();
+    /**
+     * This method filters ballots and only includes those who
+     * have at least 60% of the candidates ranked.
+     * @return The list of valid ballots.
+     */
+    private List<Ballot> filterBallots() {
+        List<Ballot> validBallots = new ArrayList<>();
+        double ballotRequirements = candidates.size() * 0.6;
+        for (Ballot b : ballots) {
+            if (b.getRankings().size() >= ballotRequirements) {
+                validBallots.add(b);
+            }
         }
+        return validBallots;
     }
 
-    private void distributeBallots(List<Ballot> ballots, List<Candidate> runningCandidates) {
+    /**
+     * Distributes ballots following preferences to the candidates.
+     * @param ballots The list of ballots to be distributed.
+     * @param runningCandidates The list of candidates still active in the election.
+     */
+     private void distributeBallots(List<Ballot> ballots, List<Candidate> runningCandidates) {
         for (Ballot ballot : ballots) {
             List<Integer> rankings = ballot.getRankings();
             int currentP = ballot.getCurrentPreferenceIndex();
@@ -120,6 +131,12 @@ public class STV extends Election {
         }
     }
 
+    /**
+     * Finds the candidate by their index
+     * @param candidateIndex The candidate's ID to find
+     * @param runningCandidates The list of candidates still active in the election.
+     * @return if found returns candidate, else null
+     */
     private Candidate findCandidateByIndex(int candidateIndex, List<Candidate> runningCandidates) {
         for (Candidate c : runningCandidates) {
             if (c.getCandidateID() == candidateIndex) {
@@ -129,16 +146,21 @@ public class STV extends Election {
         return null;
     }
 
-    private Candidate eliminateLowestCandidate(List<Candidate> candidates) {
+    /**
+     * Decides which candidate will should be eliminated according to STV and/or tie breaker rules. 
+     * @param runningCandidates The list of candidates still active in the election.
+     * @return The candidate that should be eliminated
+     */
+    private Candidate eliminateLowestCandidate(List<Candidate> runningCandidates) {
         List<Candidate> lowestCandidates = new ArrayList<>();
-        int minVotes = Integer.MAX_VALUE;
+        int minimumVotes = Integer.MAX_VALUE;
 
-        for (Candidate c : candidates) {
-            if (c.getVoteCount() < minVotes) {
-                minVotes = c.getVoteCount();
+        for (Candidate c : runningCandidates) {
+            if (c.getVoteCount() < minimumVotes) {
+                minimumVotes = c.getVoteCount();
                 lowestCandidates.clear();
                 lowestCandidates.add(c);
-            } else if (c.getVoteCount() == minVotes) {
+            } else if (c.getVoteCount() == minimumVotes) {
                 lowestCandidates.add(c);
             }
         }
@@ -150,11 +172,42 @@ public class STV extends Election {
         }
     }
 
+    /**
+     * This method checks which candidates meet the quota to be elected.
+     * @param runningCandidates The list of candidates still active in the election.
+     * @param droopQuota The required election quota.
+     * @return If candidate was elected, True, else False
+     */
+     private boolean checkQuota(List<Candidate> runningCandidates, int droopQuota) {
+        boolean electedCandidate = false;
+        int i = 0;
+        while (i < runningCandidates.size()) {
+            Candidate c = runningCandidates.get(i);
+            if (c.getVoteCount() >= droopQuota) {
+                electCandidate(c, runningCandidates);
+                electedCandidate = true;
+                i--;
+            }
+            i++;
+        }
+        return electedCandidate;
+    }
+
+    /**
+     * This method elects a candidate and removes them from the election pool.
+     * @param candidate The candidate to be elected.
+     * @param runningCandidates The list of candidates still active in the election. 
+     */
     private void electCandidate(Candidate candidate, List<Candidate> runningCandidates) {
         electedList.add(candidate);
         runningCandidates.remove(candidate);
     }
 
+    /**
+     * This method handles the redistribution of ballots from eliminated candidate to active candidates.
+     * @param eliminated The candidate who was eliminated.
+     * @param runningCandidates The list of candidates still active in the election. 
+     */
     private void redistributeBallots(Candidate eliminated, List<Candidate> runningCandidates) {
         for (Ballot currentB : eliminated.getBallots()) {
             List<Integer> rankings = currentB.getRankings();
@@ -177,5 +230,26 @@ public class STV extends Election {
             }
         }
         eliminated.clearBallots();
+    }
+
+    /**
+     * Reports the current ballot distribution.
+     * @param runningCandidates The list of candidates still active in the election. 
+     */
+    private void reportDistribution(List<Candidate> runningCandidates) {
+        StringBuilder roundInfo = new StringBuilder("Round " + (distributionReportList.size() + 1) + " distribution:\n");
+        for (Candidate c : runningCandidates) {
+            roundInfo.append(c.getName()).append(": ").append(c.getVoteCount()).append(" votes\n");
+        }
+        distributionReportList.add(roundInfo.toString());
+    }
+
+    /**
+     * Gets the list of the distribution of the ballots round by round.
+     * @return List of ballot distrubution per each round.
+     * 
+     */
+    public List<String> getDistributionReport() {
+        return distributionReportList;
     }
 }
