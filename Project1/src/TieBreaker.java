@@ -12,7 +12,13 @@ import java.util.List;
 
 
 public class TieBreaker {
-    
+    /**
+     * Plurality elections' tie breaker.
+     * When tie occurs, the system resolves it via electronic random selection.
+     * @param tiedCandidates A list of tied candidates
+     * @param numWinners The number of winners that should be selected from the tie
+     * @return A list of candidates who should be eliminated according to 
+     */
     public List<Candidate> pluralityTieDecider(List<Candidate> tiedCandidates, int numWinners) {
         if (tiedCandidates == null || tiedCandidates.isEmpty() || numWinners <= 0) {
             return new ArrayList<>();
