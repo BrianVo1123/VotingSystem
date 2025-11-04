@@ -51,8 +51,8 @@ public class STVTest {
         assertEquals("Number of elected candidates should be equal to seats", 2, elected.size());
 
         assertTrue("Candidate Shana should be on the elected list", elected.stream().anyMatch(c -> c.getName().equals("Shana")));
-        assertTrue("Candidate Ahmed should be on the elected list", elected.stream().anyMatch(c -> c.getName().equals("Jody")));
-        assertTrue("Candidate Jody should be on the non-elected list", notElected.stream().anyMatch(c -> c.getName().equals("Ahmed")));
+        assertTrue("Candidate Jody should be on the elected list", elected.stream().anyMatch(c -> c.getName().equals("Jody")));
+        assertTrue("Candidate Ahmed should be on the non-elected list", notElected.stream().anyMatch(c -> c.getName().equals("Ahmed")));
         assertTrue("Candidate Joe should be on the non-elected list", notElected.stream().anyMatch(c -> c.getName().equals("Joe")));
     }
 

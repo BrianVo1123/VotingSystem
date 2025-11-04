@@ -6,7 +6,11 @@ import java.time.format.DateTimeFormatter;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
-
+/**
+ * File Name: ReportGenerator.java
+ * Desciption: Generate the report as a text file.
+ * Author: Adam Holden
+ */
 public class ReportGenerator {
     private List<Candidate> winners;
     private List<Candidate> losers;
@@ -20,6 +24,7 @@ public class ReportGenerator {
         losers = new LinkedList<>();
         //TODO: setup class
     }
+
     public ReportGenerator(List<Candidate> winners, List<Candidate> losers, String electionType, int numSeats){
         this.winners = winners;
         this.losers = losers;
@@ -38,7 +43,7 @@ public class ReportGenerator {
         }
     }
     /**
-     * @brief sends report to file at given path
+     * Sends report to file at given path
      * @param path String containing path to designated output file
      * @return boolean, true if report was successfully sent, false otherwise
      */

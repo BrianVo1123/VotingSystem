@@ -2,9 +2,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a candidate in an election.
+ * File Name: Candidate.java
+ * Description: Represents a candidate in an election.
  * Stores the candidate's name, party, current vote count and ballots assigned
  * to the candidate.
+ * Author: Andrei Halzanov
  */
 public class Candidate {
     /** The candidate's party or affiliation. */

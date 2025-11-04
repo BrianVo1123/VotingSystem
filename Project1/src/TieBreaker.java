@@ -10,8 +10,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class TieBreaker {
-    
-
     /**
      * Plurality elections' tie breaker.
      * When tie occurs, the system resolves it via electronic random selection.
