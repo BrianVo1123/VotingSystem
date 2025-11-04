@@ -102,4 +102,7 @@ public class Candidate {
     }
 
 
+    public String toString(){
+        return String.format("[%s, %s]", this.name, this.party);
+    }
 }

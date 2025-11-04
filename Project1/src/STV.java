@@ -1,3 +1,5 @@
+import java.util.List;
+
 /**
  * File Name: STV.java
  * Description: This class is responsible for executing the STV algorithm. 
@@ -13,7 +15,7 @@ import java.util.List;
 public class STV extends Election {
 
     /**
-     * @brief Constructs a new STV election
+     * @brief Constructs a new STV election object
      * @param candidates List of candidates
      * @param ballots List of ballots
      * @param numSeats Number of seats available
