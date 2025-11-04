@@ -15,6 +15,8 @@ public class CandidateTest {
         assertEquals("Party should match constructor argument", party, candidate.getParty());
         assertEquals("Name should match constructor argument", name, candidate.getName());
         assertEquals("Initial vote count should be 0", 0, candidate.getVoteCount());
+        assertEquals("CandidateID should match constructor argument", candidateID, candidate.getCandidateID());
+
     }
 
     @Test
@@ -84,6 +86,32 @@ public class CandidateTest {
         candidate.incrementVoteCount();
         assertTrue("Vote count should remain non-negative after increment", candidate.getVoteCount() >= 0);
     }
+
+     @Test
+    public void testClearBallots() {
+        Candidate candidate = new Candidate(8, "Socialist", "Joe");
+        Ballot b1 = new Ballot(Arrays.asList(0));
+        candidate.addBallot(b1);
+        ArrayList<Ballot> ballotsList = getAssignedBallots(candidate);
+        assertFalse("Assigned ballots should not be empty before clear", ballotsList.isEmpty());
+
+        candidate.clearBallots();
+        ArrayList<Ballot> ballotsListUpdated = getAssignedBallots(candidate);
+        assertTrue("Assigned ballots should be empty after clear", ballotsListUpdated.isEmpty());
+    }
+
+    @Test
+    public void testResetVotes() {
+        Candidate candidate = new Candidate(9, "Democrat", "Ahmed");
+        for (int i = 0; i < 6; i++) {
+            candidate.incrementVoteCount();
+        }
+        assertEquals("Vote count should be 6 before reset", 6, candidate.getVoteCount());
+        candidate.resetVotes();
+        assertEquals("Vote count should be 0 after reset", 0, candidate.getVoteCount());
+    }
+
+
 
     /**
      * Helper method to access the private 'assignedBallots' list via reflection.
