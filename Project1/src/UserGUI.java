@@ -16,7 +16,9 @@ import java.util.LinkedList;
 import java.util.List;
 
 /**
- * @brief this class acts as the facade, gathering user input, passing it between processing classes, and displaying output
+ * File Name: UserGUI
+ * Description: This class acts as the facade, gathering user input, passing it between processing classes, and displaying output.
+ * Author: Adam Holden
  */
 public class UserGUI implements ActionListener {
     private final JFrame frame;
@@ -36,7 +38,7 @@ public class UserGUI implements ActionListener {
     private final WindowSizer windowSizer;
 
     /**
-     * @brief gets file names from user input
+     * Gets file names from user input
      * @return String[] containing filenames, with .csv at the end
      */
     private String[] getFileNames(){
@@ -50,7 +52,7 @@ public class UserGUI implements ActionListener {
     }
 
     /**
-     * @brief checks if input files exist
+     * Checks if input files exist
      * @param fnames String[] containing file names
      * @return boolean, true if all files exist, false otherwise
      */
@@ -67,7 +69,7 @@ public class UserGUI implements ActionListener {
     }
 
     /**
-     * @brief checks if election type has been selected
+     * Checks if election type has been selected
      * @return boolean, true if election type has been selected, false otherwise
      */
     private boolean isTypeValid(){
@@ -75,7 +77,7 @@ public class UserGUI implements ActionListener {
     }
 
     /**
-     * @brief checks if election type has been selected, and sends error to user if not
+     * Checks if election type has been selected, and sends error to user if not
      * @return boolean, true if election type is valid, false otherwise
      */
     private boolean validateElectionTypeInput(){
@@ -88,7 +90,7 @@ public class UserGUI implements ActionListener {
     }
 
     /**
-     * @brief checks if input files are valid, sends error to user if not
+     * Checks if input files are valid, sends error to user if not
      * @return boolean, true if input files exist, false otherwise
      */
     private boolean validateInputFiles(){ //should be called at the beginning of csv processing
@@ -104,7 +106,7 @@ public class UserGUI implements ActionListener {
     }
 
     /**
-     * @brief checks if user input for numSeats is a valid integer, sends error to user if not
+     * Checks if user input for numSeats is a valid integer, sends error to user if not
      * @return boolean, true if valid, false otherwise
      */
     private boolean validateNumSeats(){
@@ -126,7 +128,7 @@ public class UserGUI implements ActionListener {
     }
 
     /**
-     * @brief checks if all inputs are valid & sends proper errors if not
+     * Checks if all inputs are valid & sends proper errors if not
      * @return boolean, true if all inputs are valid, false otherwise
      */
     private boolean validateInputs(){ //this should be called at the beginning of election processing
@@ -138,7 +140,7 @@ public class UserGUI implements ActionListener {
     }
 
     /**
-     * @brief sends string to output display
+     * Sends string to output display
      * @param s, String containing output
      */
     public void print(String s){
@@ -169,7 +171,7 @@ public class UserGUI implements ActionListener {
     }
 
     /**
-     * @brief sends string to output display with a newline
+     * Sends string to output display with a newline
      * @param s, String containing output
      */
     public void println(String s){
@@ -296,6 +298,10 @@ public class UserGUI implements ActionListener {
         frame.setVisible(true);
     }
 
+    /**
+     * Main function to called User GUI
+     * @param args
+     */
     public static void main(String[] args){
         UserGUI gui = new UserGUI();
     }
@@ -363,7 +369,7 @@ public class UserGUI implements ActionListener {
     }
 
     /**
-     * @brief sends error message to user via the GUI
+     * Sends error message to user via the GUI
      * @param text, String containing error message
      */
     public void sendError(String text){
@@ -419,7 +425,7 @@ public class UserGUI implements ActionListener {
     }
 
     /**
-     * @brief handles processing of csv files, stores data for other functions,
+     * Handles processing of csv files, stores data for other functions,
      *          called by CalculateWinnerCalled() or exportCalled()
      */
     private CSVProcessor getCSVProcessor(){
