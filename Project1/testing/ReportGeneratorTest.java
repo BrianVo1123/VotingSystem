@@ -100,7 +100,7 @@ public class ReportGeneratorTest {
     public void sendReportTest(){
         ReportGenerator rg = createRandomRG(100,100);
 
-        String TEST_PATH = "out/test.txt";
+        String TEST_PATH = "Project1/testing/test.txt";
         System.out.println("sending report to: " + TEST_PATH);
         if(!rg.sendReport(TEST_PATH)){
             fail("error sending report");

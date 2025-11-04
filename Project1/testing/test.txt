@@ -1,0 +1,9 @@
+STV election
+2025-11-04 | 15:45:08.363934648
+Candidates:
+[Brent Halzanov, Democratic], [Brent Vo, Republican], [Brian Vo, Republican], [Brian Elison, Democratic], [Brent Mahamud, Independent], [Brian Holden, Freedom], [Najma Halzanov, Freedom], [Adam Holden, American], [Adam Holden, Democratic], [Brian Mahamud, Republican], [Brent Mahamud, Independent], [Adam Vo, Independent], [Kaden Vo, Freedom], [Adam Mahamud, Democratic], [Adam Vo, Independent], [Andrei Sohn, Republican], [Najma Holden, Freedom]
+
+Number of candidates: 17
+Number of seats: 16
+Elected: [Brent Halzanov, Democratic], [Brent Vo, Republican], [Brian Vo, Republican], [Brian Elison, Democratic], [Brent Mahamud, Independent], [Brian Holden, Freedom], [Najma Halzanov, Freedom], [Adam Holden, American], [Adam Holden, Democratic], [Brian Mahamud, Republican], [Brent Mahamud, Independent], [Adam Vo, Independent], [Kaden Vo, Freedom], [Adam Mahamud, Democratic], [Adam Vo, Independent], [Andrei Sohn, Republican]
+Non-Elected: [Najma Holden, Freedom]
