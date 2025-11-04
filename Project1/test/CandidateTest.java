@@ -9,7 +9,8 @@ public class CandidateTest {
     public void testConstructorAndGetters() {
         String party = "Green";
         String name = "Shana";
-        Candidate candidate = new Candidate(party, name);
+        int candidateID = 0;
+        Candidate candidate = new Candidate(candidateID, party, name);
 
         assertEquals("Party should match constructor argument", party, candidate.getParty());
         assertEquals("Name should match constructor argument", name, candidate.getName());
@@ -20,7 +21,8 @@ public class CandidateTest {
     public void testEmptyParty() {
         String party = "";
         String name = "Independent Candidate";
-        Candidate candidate = new Candidate(party, name);
+        int candidateID = 1;
+        Candidate candidate = new Candidate(candidateID, party, name);
 
         assertEquals("Empty party should be preserved", party, candidate.getParty());
         assertEquals("Name should be set correctly", name, candidate.getName());
@@ -30,21 +32,22 @@ public class CandidateTest {
     public void testPartyWithSpaces() {
         String party = "New Democratic Alliance";
         String name = "Mai";
-        Candidate candidate = new Candidate(party, name);
+        int candidateID = 2;
+        Candidate candidate = new Candidate(candidateID, party, name);
 
         assertEquals("Party with spaces should be preserved", party, candidate.getParty());
     }
 
     @Test
     public void testIncrementVoteCountOnce() {
-        Candidate candidate = new Candidate("Blue", "Alex");
+        Candidate candidate = new Candidate(3, "Blue", "Alex");
         candidate.incrementVoteCount();
         assertEquals("Vote count should be 1 after one increment", 1, candidate.getVoteCount());
     }
 
     @Test
     public void testIncrementVoteCountMultipleTimes() {
-        Candidate candidate = new Candidate("Red", "Jordan");
+        Candidate candidate = new Candidate(4, "Red", "Jordan");
         for (int i = 0; i < 5; i++) {
             candidate.incrementVoteCount();
         }
@@ -53,7 +56,7 @@ public class CandidateTest {
 
     @Test
     public void testAddBallotIncreasesAssignedBallots() {
-        Candidate candidate = new Candidate("Green", "Lena");
+        Candidate candidate = new Candidate(5, "Green", "Lena");
         Ballot b1 = new Ballot(Arrays.asList(0, 1, 0)); 
         Ballot b2 = new Ballot(Arrays.asList(1, 0, 0));
 
@@ -69,14 +72,14 @@ public class CandidateTest {
 
     @Test
     public void testAssignedBallotsInitiallyEmpty() {
-        Candidate candidate = new Candidate("Purple", "Taylor");
+        Candidate candidate = new Candidate(6, "Purple", "Taylor");
         ArrayList<Ballot> ballots = getAssignedBallots(candidate);
         assertTrue("Assigned ballots should start empty", ballots.isEmpty());
     }
 
     @Test
     public void testVoteCountNeverNegative() {
-        Candidate candidate = new Candidate("Orange", "Chris");
+        Candidate candidate = new Candidate(7, "Orange", "Chris");
         assertTrue("Initial vote count should be non-negative", candidate.getVoteCount() >= 0);
         candidate.incrementVoteCount();
         assertTrue("Vote count should remain non-negative after increment", candidate.getVoteCount() >= 0);

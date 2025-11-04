@@ -15,10 +15,10 @@ public class PluralityTest {
     public void setUp() {
         // Step 1: Create candidates
         candidates = new ArrayList<>();
-        candidates.add(new Candidate("Democrat", "James"));
-        candidates.add(new Candidate("Republican", "Damian"));
-        candidates.add(new Candidate("Forward", "Boo"));
-        candidates.add(new Candidate("Green", "Doo"));
+        candidates.add(new Candidate(0, "Democrat", "James"));
+        candidates.add(new Candidate(1, "Republican", "Damian"));
+        candidates.add(new Candidate(2, "Forward", "Boo"));
+        candidates.add(new Candidate(3, "Green", "Doo"));
 
         // Step 2: Create ballots
         ballots = new ArrayList<>();
@@ -129,9 +129,9 @@ public class PluralityTest {
    public void testPluralityTieBreakerDisplay() {
         // Create a tied election scenario
         List<Candidate> candidates = Arrays.asList(
-            new Candidate("Democrat", "Alice"),
-            new Candidate("Republican", "Bob"),
-            new Candidate("Independent", "Charlie")
+            new Candidate(6, "Democrat", "Alice"),
+            new Candidate(7, "Republican", "Bob"),
+            new Candidate(8, "Independent", "Charlie")
         );
         
         List<Ballot> ballots = Arrays.asList(

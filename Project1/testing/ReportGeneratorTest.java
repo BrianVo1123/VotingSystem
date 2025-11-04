@@ -20,8 +20,10 @@ public class ReportGeneratorTest {
     private final String[] parties = {"Democratic", "Republican", "Independent", "American", "Freedom"};
     private final Random random = new Random();
     private final String[] types = {"Plurality", "STV"};
+    private int nextCandidateID = 0;
     private Candidate getRandomCandidate(){
         return new Candidate(
+                nextCandidateID++,
                 parties[random.nextInt(parties.length)],
                 namesFirst[random.nextInt(namesFirst.length)] +" "+ namesLast[random.nextInt(namesLast.length)]
         );

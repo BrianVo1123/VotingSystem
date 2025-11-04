@@ -15,7 +15,7 @@ public class STV extends Election {
     private List<String> distributionReportList = new ArrayList<>();
 
     /**
-     * @brief Constructs a new STV election object
+     * Constructs a new STV election object
      * @param candidates List of candidates
      * @param ballots List of ballots
      * @param numSeats Number of seats available

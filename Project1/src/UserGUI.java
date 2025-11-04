@@ -409,8 +409,7 @@ public class UserGUI implements ActionListener {
                     candidates,
                     ballots,
                     numSeats,
-                    shuffle.getValue(),
-                    "STV"
+                    shuffle.getValue()
             );
         } else {
             election = new Plurality(candidates, ballots, numSeats);
