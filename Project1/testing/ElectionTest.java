@@ -13,6 +13,24 @@ public class ElectionTest {
     private List<Candidate> candidates;
     private List<Ballot> ballots;
 
+    private static class TesterElection extends Election {
+        public TesterElection(List<Candidate> candidates, List<Ballot> ballots, int numSeats, boolean shuffleEnabled, String electionType) {
+            super(candidates, ballots, numSeats, shuffleEnabled, electionType);
+        }
+
+        @Override
+        public void runElection() {
+            electedList.clear();
+            nonElectedList.clear();
+
+            int seatsToFill = Math.min(numSeats, candidates.size());
+            electedList.addAll(candidates.subList(0, seatsToFill));
+            if (candidates.size() > seatsToFill) {
+                nonElectedList.addAll(candidates.subList(seatsToFill, candidates.size()));
+            }
+        }
+    }
+
     @Before
     public void setUp() {
         candidates = new ArrayList<>();
@@ -26,20 +44,39 @@ public class ElectionTest {
         ballots.add(new Ballot(Arrays.asList(1, 2, 0, 3)));
         ballots.add(new Ballot(Arrays.asList(2, 0, 1, 3)));
 
-        election = new STV(candidates, ballots, 1, false);
+        election = new TesterElection(candidates, ballots, 2, true, "Fake");
+    }
+
+    @Test
+    public void testingGetters() {
+        assertEquals("Candidate list size should be 4", 4, election.getCandidates().size());
+        assertEquals("Ballot list size should be 3", 3, election.getBallots().size());
+        assertEquals("Number of seats should be 2", 2, election.getNumSeats());
+        assertTrue("Shuffle should be enabled", election.isShuffleEnabled());
+        assertEquals("Election type should be Fake", "Fake", election.getElectionType());
     }
     
     @Test
-    public void testRunElection() {
+    public void testElectionListSizes() {
+        election.runElection();
+        assertEquals("Number of seats and number of elected candidates should be the same", election.getNumSeats(), election.getElectedList().size());
+        assertEquals("The total amount of candidates should be equal to the amount of candidates on the two lists",
+                election.getCandidates().size(),
+                election.getElectedList().size() + election.getNonElectedList().size());
+    }
+
+
+    @Test
+    public void testAfterRunElectionLists() {
         election.runElection();
 
         List<Candidate> elected = election.getElectedList();
         List<Candidate> nonElected = election.getNonElectedList();
 
-        assertEquals("Number of seats and elected should be the same", election.getNumSeats(), elected.size());
-        assertEquals("Number of Candidates should be 4", 4, candidates.size());
-
-        assertEquals("The total amount of candidates should be equal to the candidates in the two lists", candidates.size(), elected.size() + nonElected.size());
+        assertTrue("The elected list should contain Shana", elected.contains(candidates.get(0)));
+        assertTrue("The dlected list should contain Jody", elected.contains(candidates.get(1)));
+        assertTrue("The non-elected list should contain Ahmed", nonElected.contains(candidates.get(2)));
+        assertTrue("The non-elected list should contain Mark", nonElected.contains(candidates.get(3)));
     }
     
 }

@@ -34,7 +34,7 @@ public class STVTest {
         int ballotsNum = 3;
         int numSeats = 2;
         int calculatedDroop = stv.calculateDroop(ballotsNum, numSeats);
-        int expected = (ballotsNum / (2 + 1)) + 1;
+        int expected = (ballotsNum / (numSeats + 1)) + 1;
         assertEquals("Droop quota should be calculated correctly", expected, calculatedDroop);
     }
 
@@ -47,7 +47,8 @@ public class STVTest {
         assertFalse("Elected list should not be empty", elected.isEmpty());
         assertFalse("Non-elected list should not be empty", notElected.isEmpty());
 
-        assertEquals("All candidates have been put into a list", candidates.size(), elected.size() + notElected.size());
+        assertEquals("All candidates have been put into either the elected or non-elected list",
+            candidates.size(), elected.size() + notElected.size());
         assertEquals("Number of elected candidates should be equal to seats", 2, elected.size());
 
         assertTrue("Candidate Shana should be on the elected list", elected.stream().anyMatch(c -> c.getName().equals("Shana")));

@@ -1,5 +1,3 @@
-import java.util.List;
-import java.util.ArrayList;
 /**
  * File Name: Election.java
  * Description: This class manages the election data and declares methods
@@ -7,6 +5,9 @@ import java.util.ArrayList;
  * election process finishes, this class can display the final results.
  * Author: Najma Mahamud
  */
+
+import java.util.List;
+import java.util.ArrayList;
 
 public abstract class Election {
     protected List<Candidate> candidates;
