@@ -1,6 +1,6 @@
 import java.util.*;
 /**
- *  File Name : Plurality.java
+ *  File Name: Plurality.java
  *  Description: This class executing plurality algorithm.
  *  Author : Brian Vo 
  *  
@@ -94,7 +94,7 @@ public class Plurality extends Election {
             
             if(electedList.size() == numSeats){ 
                 break;
-            } 
+            }
         }
     }
 }
