@@ -103,7 +103,7 @@ public class CandidateTest {
     @Test
     public void testResetVotes() {
         Candidate candidate = new Candidate(9, "Democrat", "Ahmed");
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 6; i++) {
             candidate.incrementVoteCount();
         }
         assertEquals("Vote count should be 6 before reset", 6, candidate.getVoteCount());
