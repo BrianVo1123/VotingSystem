@@ -1,4 +1,4 @@
-# Project1 Tests
+# Project2 Tests
 
 ## Structure
 
@@ -9,6 +9,10 @@
   - `plurality_sample.csv` - Sample plurality election file for testing
   - `BallotTest.java` - Unit tests for Ballot class
   - `PluralityTest.java` - Unit test for Plurality class
+  - `STVTest.java` - Unit tests for STV election class
+  - `TieBreakerTest.java` - Unit tests for tie-breaker logic in elections
+  - `ElectionTest.java` - Unit tests for general Election class functionality
+  - `MVTest.java` - Unit tests for the MV election class
 
 ## Running Tests
 
@@ -78,3 +82,9 @@ Replace `junit-4.XX.jar` with your actual JUnit JAR file path.
 - Basic constructor and getter verification
 - Running election fills elected and non-elected lists correctly based on seat count
 - Basic Test to check elected and non-elected lists post election run
+
+### MVTest
+- Check that vote counts for all candidates and total votes are accurate
+- Verify that the correct number of winners are elected
+- Confirm that sorted candidates ordered by decreasing vote count
+- Test that empty ballots are handled correctly and ignored during the vote counting process
