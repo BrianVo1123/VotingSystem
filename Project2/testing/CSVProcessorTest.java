@@ -6,8 +6,8 @@ import java.util.List;
 public class CSVProcessorTest {
     
     private CSVProcessor processor;
-    private final String STV_FILE = "Project1/testing/stv_sample.csv";
-    private final String PLURALITY_FILE = "Project1/testing/plurality_sample.csv";
+    private final String STV_FILE = "Project2/testing/stv_sample.csv";
+    private final String PLURALITY_FILE = "Project2/testing/plurality_sample.csv";
     
     @Before
     public void setUp() {

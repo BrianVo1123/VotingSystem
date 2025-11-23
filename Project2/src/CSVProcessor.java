@@ -28,6 +28,10 @@ public class CSVProcessor {
     protected ArrayList<Candidate> candidates;
     /** List of file paths to process. */
     protected ArrayList<String> fileNames;
+    /** String storing the type of election (PV, STV, or MV) */
+    protected String electionType;
+    /** Number of seats to fill in the election */
+    protected int numSeats;
 
     /**
      * Create a new CSVProcessor. Lists are initialized empty.
@@ -88,6 +92,20 @@ public class CSVProcessor {
     }
 
     /**
+     * Get Election Type
+     */
+    public String getElectionType() {
+        return electionType;
+    }
+
+    /**
+     * Get Number of Seats
+     */
+    public int getNumSeats() {
+        return numSeats;
+    }
+
+    /**
      * Read a single CSV file and populate `candidates` and `ballots`.
      *
      * This method appends to the existing lists (it does not clear them).
@@ -95,27 +113,58 @@ public class CSVProcessor {
      * @param fileName path to the CSV file
      */
     public void readCSV(String fileName, int fileNum) {
-        try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
-            String line;
-            // read candidate/header line
-            while ((line = br.readLine()) != null) {
-                line = line.trim();
-                if (line.isEmpty()) continue;
+    try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
+        String line;
+        // read election type (first non-empty line)
+        while ((line = br.readLine()) != null) {
+            line = line.trim();
+            if (!line.isEmpty()) {
+                electionType = line;
+                break;
+            }
+        }
+
+        if (electionType == null ||
+            !(electionType.equals("PV") ||
+              electionType.equals("STV") ||
+              electionType.equals("MV"))) {
+            throw new IllegalArgumentException(
+                "Invalid or missing election type in file: " + fileName
+            );
+        }
+        // read number of seats (second non-empty line)
+        while ((line = br.readLine()) != null) {
+            line = line.trim();
+            if (!line.isEmpty()) {
+                numSeats = Integer.parseInt(line);
+                break;
+            }
+        }
+        // read candidate header line (third non-empty line)
+        while ((line = br.readLine()) != null) {
+            line = line.trim();
+            if (!line.isEmpty()) {
                 parseCandidatesLine(line);
                 break;
             }
+        }
+        // read ballot lines (rest of file)
+        while ((line = br.readLine()) != null) {
+            line = line.trim();
+            if (line.isEmpty()) continue;
 
-            // read ballot lines
-            while ((line = br.readLine()) != null) {
-                line = line.trim();
-                if (line.isEmpty()) continue;
+            if (electionType.equals("MV")) {
+                parseMunicipalBallotLine(line);
+            } else {
                 parseBallotLine(line);
             }
-
-        } catch (IOException e) {
-            System.err.println("Error reading CSV file '" + fileName + "': " + e.getMessage());
         }
+
+    } catch (IOException e) {
+        System.err.println("Error reading CSV file '" + fileName + "': " + e.getMessage());
     }
+}
+
 
     /**
      * Find a candidate by name and party in the existing list.
@@ -131,6 +180,9 @@ public class CSVProcessor {
         return -1;
     }
 
+    /**
+     * Process the line in the CSV file that contains candidate metadata.
+     */
     private void parseCandidatesLine(String line) {
         line = line.trim();
         String[] parts = line.split("\\],\\[");
@@ -173,6 +225,10 @@ public class CSVProcessor {
         }
     }
 
+    /**
+     * Process a ballot line from the CSV file and add a Ballot object. This function works
+     * only for STV and PV elections.
+     */
     private void parseBallotLine(String line) {
         String[] cells = line.split(",", -1);
         int nCandidates = candidates.size();
@@ -201,4 +257,23 @@ public class CSVProcessor {
 
         ballots.add(new Ballot(ordered));
     }
+
+    /**
+     * Processes ballot lines for MV elections.
+     */
+    private void parseMunicipalBallotLine(String line) {
+        String[] cells = line.split(",", -1);
+        ArrayList<Integer> approved = new ArrayList<>();
+
+        for (int i = 0; i < candidates.size() && i < cells.length; i++) {
+            if (!cells[i].trim().isEmpty()) {
+                approved.add(i);
+            }
+        }
+
+        if (!approved.isEmpty()) {
+            ballots.add(new Ballot(approved));
+        }
+    }
+
 }
