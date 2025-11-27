@@ -220,7 +220,7 @@ public class UserGUI implements ActionListener {
 
         Label typeSelectorLabel = new Label("Election Type");
         typeSelectorLabel.setBounds(5,95,125,10);
-        String[] items = {"Choose...","STV", "Plurality"};
+        String[] items = {"Choose...","STV", "Plurality","MV"};
         this.typeSelector = new JComboBox<>(items);
         typeSelector.setBounds(5,110,125,20);
 
@@ -416,6 +416,13 @@ public class UserGUI implements ActionListener {
                     ballots,
                     numSeats,
                     shuffle.getValue(),
+                    processor.getNumFiles()
+            );
+        } else if(this.typeSelector.getSelectedItem().equals("MV")) {
+            election = new MV(
+                    candidates,
+                    ballots,
+                    numSeats,
                     processor.getNumFiles()
             );
         } else {
