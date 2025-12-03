@@ -20,15 +20,18 @@ public class Plurality extends Election {
      *  Counts the votes for each candidate based on the first preference on each ballot.
      */
     public void countBallot() {
-        for (Ballot ballot : ballots) {
-            int index = ballot.getRankings().indexOf(1); // first preference
-            if (index != -1 && index < candidates.size()) {
-                Candidate candidate = candidates.get(index);
+    for (Ballot ballot : ballots) {
+        List<Integer> preferences = ballot.getRankings();
+        if (!preferences.isEmpty()) {
+            int candidateIndex = preferences.get(0); 
+            if (candidateIndex < candidates.size()) {
+                Candidate candidate = candidates.get(candidateIndex);
                 candidate.addBallot(ballot);
                 candidate.incrementVoteCount();
             }
         }
     }
+}
     
     /**
      *  Sorts the candidate list in descending order based on their vote count.
@@ -64,24 +67,29 @@ public class Plurality extends Election {
         countBallot();
         candidates = SortedCandidate();
         
+        boolean[] alreadyElected = new boolean[candidates.size()];
         for(int i = 0; i < candidates.size(); i++){ 
+            if(alreadyElected[i]) continue;
             Candidate candidate = candidates.get(i); 
             if(electedList.contains(candidate)){
                 continue;
             }
             List<Candidate> tiesList = new ArrayList<>();
             tiesList.add(candidate);
+            alreadyElected[i] = true;
 
             for(int j = i + 1; j < candidates.size(); j++){ 
                 Candidate other = candidates.get(j);
 
                 if(candidate.getVoteCount() == other.getVoteCount()){ 
                     tiesList.add(other);
+                    alreadyElected[j] = true;
                 }
             }
             
             if (tiesList.size() == 1){  
                 electedList.add(candidate);
+                
             } else { 
                 TieBreaker tieBreaker = new TieBreaker();
                 List<Candidate> tieWinners = tieBreaker.pluralityTieDecider(tiesList, numSeats - electedList.size());
