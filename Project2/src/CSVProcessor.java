@@ -106,11 +106,14 @@ public class CSVProcessor {
     }
 
     /**
-     * Read a single CSV file and populate `candidates` and `ballots`.
-     *
+     * Read a single CSV file and populate `candidates` and `ballots`. 
+     * For the first two header lines in the CSV: the first line should contain
+     * the election method being used for the file, and the second line should
+     * contain the number of seats. Else, it would be invalid or missing.
      * This method appends to the existing lists (it does not clear them).
      *
      * @param fileName path to the CSV file
+     * @param fileNum the file number for identifying this CSV
      */
     public void readCSV(String fileName, int fileNum) {
     try (BufferedReader br = new BufferedReader(new FileReader(fileName))) {
