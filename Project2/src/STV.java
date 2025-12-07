@@ -6,6 +6,7 @@
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
 /**
  *  STV voting system implementation
@@ -94,7 +95,7 @@ public class STV extends Election {
             if (b.getRankings().size() >= ballotRequirements) {
                 validBallots.add(b);
             } else {
-            invalidBallots.add(b);
+                invalidBallots.add(b);
             }
         }
         return validBallots;
@@ -257,7 +258,6 @@ public class STV extends Election {
     public List<String> getDistributionReport() {
         return distributionReportList;
     }
-
     
     /**
      * Gets the list of the invalid ballots (ballots that
@@ -265,6 +265,7 @@ public class STV extends Election {
      * @return List of the invalid ballots
      * 
      */
+
     public List<Ballot> getInvalidBallots() {
         return invalidBallots;
     }

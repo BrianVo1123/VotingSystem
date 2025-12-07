@@ -5,10 +5,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Random;
-
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 import static org.junit.Assert.*;
 
@@ -25,6 +22,29 @@ public class ReportGeneratorTest {
                 parties[random.nextInt(parties.length)],
                 namesFirst[random.nextInt(namesFirst.length)] +" "+ namesLast[random.nextInt(namesLast.length)]
         );
+    }
+
+    private Ballot getRandomBallot(List<Candidate> candidates, String etype){
+        Ballot res;
+        int ranked = random.nextInt(candidates.size());
+        if(etype.equals("STV")){
+            Set<Integer> chosen = new HashSet<>();
+            while(chosen.size() < ranked && chosen.size() < candidates.size()){
+                chosen.add(random.nextInt(candidates.size()));
+            }
+            res = new Ballot(new LinkedList<>(chosen));
+        } else if (etype.equals("MV")) {
+            Set<Integer> chosen = new HashSet<>();
+            while(chosen.size() < 3 && chosen.size() < candidates.size()){
+                chosen.add(random.nextInt(candidates.size()));
+            }
+            res = new Ballot(new LinkedList<>(chosen));
+        } else if (etype.equals("Plurality")){
+            res = new Ballot(List.of(ranked));
+        } else { //invalid type
+            return null;
+        }
+        return res;
     }
 
     private ReportGenerator createRandomRG(int winnerBound, int loserBound){
@@ -201,4 +221,72 @@ public class ReportGeneratorTest {
         }
     }
 
+    @Test
+    public void testSpecialFormat(){
+        List<Candidate> candidates = new LinkedList<>();
+        List<Ballot> ballots = new LinkedList<>();
+        for(int i=random.nextInt(10); i>=0; i--){
+            candidates.add(getRandomCandidate());
+        }
+        for(int i=random.nextInt(100); i>=0; i--){
+            ballots.add(getRandomBallot(candidates, "STV"));
+        }
+        int numseats = random.nextInt(candidates.size());
+        STV e = new STV(
+                candidates,
+                ballots,
+                numseats,
+                false,
+                0
+        );
+        e.runElection();
+        int num_invalid = e.getInvalidBallots().size();
+        String cString = String.join("\n", e.getDistributionReport());
+        ReportGenerator rg = new ReportGenerator(e);
+        String expected = String.format(
+                "%s\n%d invalid ballots\n", cString, num_invalid
+        );
+        assertEquals(expected, rg.specialFormat());
+    }
+
+
+    private boolean testSpecialFormat(int c, int b){
+        List<Candidate> candidates = new LinkedList<>();
+        List<Ballot> ballots = new LinkedList<>();
+        for(int i=c; i>=0; i--){
+            candidates.add(getRandomCandidate());
+        }
+        for(int i=b; i>=0; i--){
+            ballots.add(getRandomBallot(candidates, "STV"));
+        }
+        int numseats = random.nextInt(candidates.size());
+        STV e = new STV(
+                candidates,
+                ballots,
+                numseats,
+                false,
+                0
+        );
+        e.runElection();
+        int num_invalid = e.getInvalidBallots().size();
+        String cString = String.join("\n", e.getDistributionReport());
+        if(!cString.isEmpty()) cString += "\n";
+        ReportGenerator rg = new ReportGenerator(e);
+        String expected = String.format(
+                "%s%d invalid ballots\n", cString, num_invalid
+        );
+        assertEquals(expected, rg.specialFormat());
+        return (expected.equals(rg.specialFormat()));
+    }
+
+    @Test
+    public void testManySpecialFormat(){
+        boolean pass = true;
+        for(int i=0; i<10; i++){
+            for(int j=0; j<100; j++){
+                pass &= (testSpecialFormat(i,j));
+            }
+        }
+        assertTrue(pass);
+    }
 }

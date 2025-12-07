@@ -18,6 +18,7 @@ public class ReportGenerator {
     private int numSeats;
     private final LocalDateTime electionTime = LocalDateTime.now();
     private List<String> distributionReportList = new LinkedList<>();
+    private List<Ballot> invalidBallots = new LinkedList<>();
 
     public ReportGenerator(){
         winners = new LinkedList<>();
@@ -48,9 +49,9 @@ public class ReportGenerator {
         this.losers = e.getNonElectedList();
         this.electionType = e.getElectionType();
         this.numSeats = e.getNumSeats();
-        if (e instanceof STV) {
-            STV stvElection = (STV) e;
+        if (e instanceof STV stvElection) {
             this.distributionReportList = stvElection.getDistributionReport();
+            this.invalidBallots = stvElection.getInvalidBallots();
         }
     }
     /**
@@ -155,6 +156,18 @@ public class ReportGenerator {
             res.append(losers.getLast().toString());
         }
         res.append("\n");
+        return res.toString();
+    }
+
+    public String specialFormat(){
+        if(!this.electionType.equals("STV")){
+            return "";
+        }
+        StringBuilder res = new StringBuilder();
+        for (String line : this.distributionReportList){
+            res.append(line).append("\n");
+        }
+        res.append(this.invalidBallots.size()).append(" invalid ballots\n");
         return res.toString();
     }
 }
