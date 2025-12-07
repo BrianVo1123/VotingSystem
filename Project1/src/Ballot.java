@@ -1,5 +1,10 @@
 import java.util.*;
-
+/**
+ * File Name: Ballot.java
+ * Description: Represents a ballot in an election system with candidate rankings.
+ * Each ballot maintains its own preferences and current state during vote counting.
+ * Author: Brian Vo
+ */
 public class Ballot {
 
     private List<Integer> rankings; 
@@ -9,7 +14,7 @@ public class Ballot {
 
     private static int count = 0;
      /**
-     * @brief Construction.
+     * Construction.
      * @param rankings The list of candidate rankings associated with this ballot.
      */
     public Ballot(List<Integer> rankings) { 
@@ -21,7 +26,7 @@ public class Ballot {
     }
   
      /**
-     * @brief Get ranking list.
+     * Get ranking list.
      * @return The list of rankings for this ballot.
      */
     public List<Integer> getRankings() { 
@@ -29,15 +34,15 @@ public class Ballot {
     }
   
      /**
-     * @brief Set the new rankings lists. 
-     * @return The new list of rankings for this ballot.
+     * Set the new rankings lists. 
+     * The new list of rankings for this ballot.
      */
     public void setRankings(List<Integer>  rankings){
         this.rankings = rankings;
     }
   
      /**
-     * @brief Get BallotID.
+     * Get BallotID.
      * @return The ballot ID.
      */
     public int getBallotID() {
@@ -45,7 +50,7 @@ public class Ballot {
     }
   
      /**
-     * @brief Get ShuffleID.
+     * Get ShuffleID.
      * @return The shuffle ID.
      */
     public int getShuffleID() { 
@@ -53,7 +58,7 @@ public class Ballot {
     }
   
     /**
-     * @brief Get the current preference index.
+     * Get the current preference index.
      * @return The current preference index. 
      */
     public int getCurrentPreferenceIndex(){ 
@@ -61,15 +66,15 @@ public class Ballot {
     }
   
      /**
-     * @brief Set the current preference index 
-     * @param currentPreferenceIndes The new current preference index to set.
+     * Set the current preference index 
+     * @param currentPreferenceIndex The new current preference index to set.
      */
     public void setCurrentPreferenceIndex(int currentPreferenceIndex){ 
         this.currentPreferenceIndex = currentPreferenceIndex;
     }
 
      /**
-     * @brief Moves the current preference index to the next ranking in the list
+     * Moves the current preference index to the next ranking in the list
      */
 
     public void nextPreferenceIndex(){ 
@@ -81,10 +86,18 @@ public class Ballot {
     }
   
     /**
-     * @brief Reset the ID when it done
+     * Reset the ID when it done
      */
 
     public static void resetCount(){ 
         count = 0;
+    }
+
+    /**
+     * 
+     *For Testing Purposes only 
+     */
+    public void setBallotID(int ballotID) {
+        this.ballotID = ballotID;
     }
 }

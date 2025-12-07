@@ -1,11 +1,14 @@
 import java.util.*;
 /**
- * @brief Plurality voting system implementation
+ *  File Name: Plurality.java
+ *  Description: This class executing plurality algorithm.
+ *  Author : Brian Vo 
+ *  
  */
 public class Plurality extends Election { 
     
     /**
-     * @brief Constructs a new Plurality election
+     * Constructs a new Plurality election
      * @param candidates List of candidates
      * @param ballots List of ballots
      * @param numSeats Number of seats available
@@ -14,7 +17,7 @@ public class Plurality extends Election {
         super(candidates, ballots, numSeats, false, "Plurality");
     }
     /**
-     * @brief Counts the votes for each candidate based on the first preference on each ballot.
+     *  Counts the votes for each candidate based on the first preference on each ballot.
      */
     public void countBallot() {
         for (Ballot ballot : ballots) {
@@ -28,7 +31,7 @@ public class Plurality extends Election {
     }
     
     /**
-     * @brief Sorts the candidate list in descending order based on their vote count.
+     *  Sorts the candidate list in descending order based on their vote count.
      * @return A list of candidates sorted by number from high to low votes
      */
     public List<Candidate> SortedCandidate() { 
@@ -37,7 +40,7 @@ public class Plurality extends Election {
 }
 
     /**
-     * @brief Display election results
+     *  Display election results
      */
     @Override
     public void displayResults(){ 
@@ -52,7 +55,7 @@ public class Plurality extends Election {
     }
 
     /**
-     * @brief Run the plurality election
+     *  Run the plurality election
      */
     @Override
     public void runElection() {
@@ -63,13 +66,16 @@ public class Plurality extends Election {
         
         for(int i = 0; i < candidates.size(); i++){ 
             Candidate candidate = candidates.get(i); 
+            if(electedList.contains(candidate)){
+                continue;
+            }
             List<Candidate> tiesList = new ArrayList<>();
             tiesList.add(candidate);
 
             for(int j = i + 1; j < candidates.size(); j++){ 
                 Candidate other = candidates.get(j);
 
-                if(candidate.getBallots().size() == other.getBallots().size()){ 
+                if(candidate.getVoteCount() == other.getVoteCount()){ 
                     tiesList.add(other);
                 }
             }
@@ -79,12 +85,16 @@ public class Plurality extends Election {
             } else { 
                 TieBreaker tieBreaker = new TieBreaker();
                 List<Candidate> tieWinners = tieBreaker.pluralityTieDecider(tiesList, numSeats - electedList.size());
-                electedList.add(tieWinners.get(0));
+                for(Candidate tieWinner : tieWinners){ 
+                    if(electedList.size() < numSeats){
+                        electedList.add(tieWinner);
+                    }
+                }
             }
             
             if(electedList.size() == numSeats){ 
                 break;
-            } 
+            }
         }
     }
 }

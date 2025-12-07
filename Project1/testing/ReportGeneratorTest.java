@@ -1,5 +1,3 @@
-import org.junit.Assert;
-import org.junit.ComparisonFailure;
 import org.junit.Test;
 
 import java.io.File;
@@ -20,8 +18,10 @@ public class ReportGeneratorTest {
     private final String[] parties = {"Democratic", "Republican", "Independent", "American", "Freedom"};
     private final Random random = new Random();
     private final String[] types = {"Plurality", "STV"};
+    private int nextCandidateID = 0;
     private Candidate getRandomCandidate(){
         return new Candidate(
+                nextCandidateID++,
                 parties[random.nextInt(parties.length)],
                 namesFirst[random.nextInt(namesFirst.length)] +" "+ namesLast[random.nextInt(namesLast.length)]
         );
@@ -39,8 +39,8 @@ public class ReportGeneratorTest {
         for(int i = 0; i<l; i++){
             losers.add(getRandomCandidate());
         }
-        rg.addWinners(winners);
-        rg.addLosers(losers);
+        rg.setWinners(winners);
+        rg.setLosers(losers);
         rg.setElectionType(types[random.nextInt(2)]);
         rg.setNumSeats(w);
         return rg;
@@ -65,8 +65,8 @@ public class ReportGeneratorTest {
             losers.add(getRandomCandidate());
             losersNames.add(losers.getLast().toString());
         }
-        rg.addWinners(winners);
-        rg.addLosers(losers);
+        rg.setWinners(winners);
+        rg.setLosers(losers);
         String winnerString = String.join(", ", winnersNames);
         String loserString = String.join(", ", losersNames);
         String res = String.format(
@@ -98,7 +98,7 @@ public class ReportGeneratorTest {
     public void sendReportTest(){
         ReportGenerator rg = createRandomRG(100,100);
 
-        String TEST_PATH = "out/test.txt";
+        String TEST_PATH = "Project1/testing/test.txt";
         System.out.println("sending report to: " + TEST_PATH);
         if(!rg.sendReport(TEST_PATH)){
             fail("error sending report");
@@ -164,8 +164,8 @@ public class ReportGeneratorTest {
                 losers.add(getRandomCandidate());
                 losersNames.add(losers.getLast().toString());
             }
-            rg.addWinners(winners);
-            rg.addLosers(losers);
+            rg.setWinners(winners);
+            rg.setLosers(losers);
             String winnerString = String.join(", ", winnersNames);
             String loserString = String.join(", ", losersNames);
             String res = String.format(

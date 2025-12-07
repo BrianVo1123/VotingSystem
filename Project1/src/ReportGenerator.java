@@ -5,21 +5,33 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Random;
 
+/**
+ * File Name: ReportGenerator.java
+ * Desciption: Generate the report as a text file.
+ * Author: Adam Holden
+ */
 public class ReportGenerator {
     private List<Candidate> winners;
     private List<Candidate> losers;
     private String electionType;
     private int numSeats;
     private final LocalDateTime electionTime = LocalDateTime.now();
-
+    private List<String> distributionReportList = new LinkedList<>();
 
     public ReportGenerator(){
         winners = new LinkedList<>();
         losers = new LinkedList<>();
         //TODO: setup class
     }
+
+    /**
+     * Constructor
+     * @param winners Candidate List, containing winners
+     * @param losers Candidate List, containing losers
+     * @param electionType String, represents election type
+     * @param numSeats integer, contains number of seats
+     */
     public ReportGenerator(List<Candidate> winners, List<Candidate> losers, String electionType, int numSeats){
         this.winners = winners;
         this.losers = losers;
@@ -27,14 +39,22 @@ public class ReportGenerator {
         this.numSeats = numSeats;
     }
 
+    /**
+     * Constructor from election object
+     * @param e Election object to pull data from
+     */
     public ReportGenerator(Election e){
         this.winners = e.getElectedList();
         this.losers = e.getNonElectedList();
         this.electionType = e.getElectionType();
         this.numSeats = e.getNumSeats();
+        if (e instanceof STV) {
+            STV stvElection = (STV) e;
+            this.distributionReportList = stvElection.getDistributionReport();
+        }
     }
     /**
-     * @brief sends report to file at given path
+     * Sends report to file at given path
      * @param path String containing path to designated output file
      * @return boolean, true if report was successfully sent, false otherwise
      */
@@ -51,24 +71,50 @@ public class ReportGenerator {
         return true;
     }
 
-    public void addWinners(List<Candidate> winners){
+    /**
+     * Sets the winner list
+     * @param winners Candidate List
+     */
+    public void setWinners(List<Candidate> winners){
         this.winners = new LinkedList<>(winners);
     }
-    public void addLosers(List<Candidate> losers){
+
+    /**
+     * sets the loser list
+     * @param losers Candidate List
+     */
+    public void setLosers(List<Candidate> losers){
         this.losers = new LinkedList<>(losers);
     }
+
+    /**
+     * Sets the string representing election type
+     * @param electionType String, represents election type (STV or Plurality)
+     */
     public void setElectionType(String electionType){
         this.electionType = electionType;
     }
 
+    /**
+     * get the time of the election, used for testing
+     * @return LocalDateTime containing time of election
+     */
     public LocalDateTime getElectionTime(){
         return electionTime;
     }
 
+    /**
+     * Sets number of seats
+     * @param n integer, contains number of seats
+     */
     public void setNumSeats(int n){
         this.numSeats = n;
     }
 
+    /**
+     * Formats data into string for output
+     * @return String containing output
+     */
     public String format() {
         StringBuilder res = new StringBuilder();
         res.append(electionType).append(" election\n");

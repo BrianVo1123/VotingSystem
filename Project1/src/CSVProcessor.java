@@ -4,7 +4,8 @@ import java.io.FileReader;
 import java.io.IOException;
 
 /**
- * CSVProcessor is a small utility to load election data from a CSV-style file.
+ * File Name: CSVProcessor.java
+ * Description: CSVProcessor is a small utility to load election data from a CSV-style file.
  *
  * Expected input format:
  * - The first non-empty line contains candidate metadata in the format
@@ -18,6 +19,7 @@ import java.io.IOException;
  *    ensures no duplicate candidates and that all files share the same candidate set
  * - ballots: parsed Ballot objects where each Ballot stores a list of
  *    candidate indices in preference order (0-based)
+ * Author: Andrei Halzanov
  */
 public class CSVProcessor {
     /** Parsed ballots (each ballot contains candidate indices in preference order). */
@@ -146,7 +148,7 @@ public class CSVProcessor {
                 // Mark this candidate as seen in current file
                 seen[existingIdx] = true;
             } else {
-                candidates.add(new Candidate(party, name));
+                candidates.add(new Candidate(i, party, name));
             }
         }
         
