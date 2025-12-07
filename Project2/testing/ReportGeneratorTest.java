@@ -3,6 +3,7 @@ import org.junit.Test;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -118,8 +119,8 @@ public class ReportGeneratorTest {
     public void sendReportTest(){
         ReportGenerator rg = createRandomRG(100,100);
 
-        String TEST_PATH = "Project1/testing/test.txt";
-        System.out.println("sending report to: " + TEST_PATH);
+        String TEST_PATH = "testing/test.txt";
+        System.out.println("sending report to: " + Path.of(TEST_PATH).toAbsolutePath().toString());
         if(!rg.sendReport(TEST_PATH)){
             fail("error sending report");
         }
@@ -127,12 +128,12 @@ public class ReportGeneratorTest {
         try {
             File fp = new File(TEST_PATH);
             FileReader reader = new FileReader(fp);
-            char[] buf = new char[rg.format().length()];
+            char[] buf = new char[rg.getOutput().length()];
             reader.read(buf);
             System.out.println("from file:\n"+new String(buf));
-            System.out.println("expecting:\n"+rg.format());
+            System.out.println("expecting:\n"+rg.getOutput());
             reader.close();
-            assertEquals(rg.format(), new String(buf));
+            assertEquals(rg.getOutput(), new String(buf));
         } catch (IOException e) {
             fail("IOException: " + e);
         }
@@ -141,8 +142,8 @@ public class ReportGeneratorTest {
     public void sendReportTest(int n){
         ReportGenerator rg = createRandomRG(n,n);
 
-        String TEST_PATH = "out/test.txt";
-        System.out.println("sending report to: " + TEST_PATH);
+        String TEST_PATH = "testing/test.txt";
+        System.out.println("sending report to: " + Path.of(TEST_PATH).toAbsolutePath().toString());
         if(!rg.sendReport(TEST_PATH)){
             fail("error sending report");
         }
@@ -150,12 +151,12 @@ public class ReportGeneratorTest {
         try {
             File fp = new File(TEST_PATH);
             FileReader reader = new FileReader(fp);
-            char[] buf = new char[rg.format().length()];
+            char[] buf = new char[rg.getOutput().length()];
             reader.read(buf);
             System.out.println("from file:\n"+new String(buf));
-            System.out.println("expecting:\n"+rg.format());
+            System.out.println("expecting:\n"+rg.getOutput());
             reader.close();
-            assertEquals(rg.format(), new String(buf));
+            assertEquals(rg.getOutput(), new String(buf));
         } catch (IOException e) {
             fail("IOException: " + e);
         }

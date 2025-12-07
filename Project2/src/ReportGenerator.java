@@ -63,13 +63,21 @@ public class ReportGenerator {
         try {
             File fp = new File(path);
             FileWriter writer = new FileWriter(fp);
-            writer.write(this.format());
+            writer.write(this.getOutput());
             writer.flush();
             writer.close();
         } catch (IOException e) {
             return false;
         }
         return true;
+    }
+
+    public String getOutput(){
+        String res = this.format();
+        if(this.electionType.equals("STV")){
+            res += this.specialFormat();
+        }
+        return res;
     }
 
     /**
