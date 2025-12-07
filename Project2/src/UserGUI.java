@@ -575,6 +575,20 @@ public class UserGUI implements ActionListener {
       System.setOut(originalOut);
       this.println("-----------------");
       this.println(baos.toString());
+      if(election instanceof STV){ 
+        STV stvElection = (STV) election;
+        List<Ballot> invalidBallots = stvElection.getInvalidBallots();
+        if(!invalidBallots.isEmpty()){ 
+            // When the contain invalidBallots
+            this.println("\n=== INVALID BALLOTS (" + invalidBallots.size() + ") ===");
+            this.println("Ballots that ranked less than 60% of candidates:");
+            this.println("Invalid ballots: " + invalidBallots.size());
+        } else { 
+            //When it's not
+            this.println("\nNo invalid ballots found (all ballots ranked at least 60% of candidates).");
+
+        }
+      }
       return election;
   }
 

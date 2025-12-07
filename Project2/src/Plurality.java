@@ -46,14 +46,14 @@ public class Plurality extends Election {
      *  Display election results
      */
     @Override
-    public void displayResults(){ 
-        // Print result
-        System.out.println("Total Number of ballots: " + ballots.size());
+     public void displayResults() {
+        System.out.println("Election Type: " + electionType);
         System.out.println("Number of Candidates: " + candidates.size());
+        System.out.println("Number of Ballots: " + ballots.size());
         System.out.println("Number of Seats: " + numSeats);
-        System.out.print("List of Elected: ");
+        System.out.println("Elected Candidates:");
         for (Candidate c : electedList) {
-            System.out.print(c.getName() + " (" + c.getVoteCount() + " votes) ");
+            System.out.println(c.getName() + " [" + c.getParty() + "]");
         }
     }
 
