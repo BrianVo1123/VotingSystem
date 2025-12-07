@@ -1,10 +1,14 @@
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.internal.runners.statements.Fail;
+
 import static org.junit.Assert.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Random;
 
 public class STVTest {
 
@@ -57,4 +61,34 @@ public class STVTest {
         assertTrue("Candidate Joe should be on the non-elected list", notElected.stream().anyMatch(c -> c.getName().equals("Joe")));
     }
 
+    private List<Ballot> getRandomBallots(int n, int numCandidates){
+        List<Ballot> res = new LinkedList<>();
+        int amt;
+        Random r = new Random();
+        List<Integer> tempList = new LinkedList<>();
+        for(int i =0; i<n; i++){
+            tempList.clear();
+            amt = r.nextInt(0,numCandidates+1);
+            for (int j = 0; j<amt; j++){
+                tempList.add(j);
+            }
+            res.add(new Ballot(new LinkedList<>(tempList)));
+
+        }
+        return res;
+    }
+
+    @Test
+    public void testBallotValidation(){
+        List<Ballot> ballots = getRandomBallots(100, 4);
+        STV s = new STV(candidates, ballots, 2, false, 0);
+        s.runElection();
+        for(Candidate c : candidates){
+            ballots = c.getBallots();
+            for (Ballot b : ballots){
+                System.out.println("Ballot: " + b.toString() + ", num ranked: " + b.getRankings().size() + ((b.getRankings().size() < candidates.size() * 0.6) ? " Invalid!" : " Valid!"));
+                assertFalse(b.getRankings().size() < (candidates.size() * 0.6));
+            }
+        }
+    }
 }
