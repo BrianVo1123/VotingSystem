@@ -14,23 +14,27 @@ public class MVTest {
     @Before
     public void setUp() {
         candidates = new ArrayList<>();
+        
+        
+        // Now add candidates
         candidates.add(new Candidate(0, "Green", "Shana"));
         candidates.add(new Candidate(1, "Republican", "Jody"));
         candidates.add(new Candidate(2, "Independent", "Ahmed"));
         candidates.add(new Candidate(3, "Democrat", "Mai"));
         candidates.add(new Candidate(4, "Socialist", "Joe"));
         candidates.add(new Candidate(5, "New Socialists", "Alex"));
+        
 
         ballots = new ArrayList<>();
-        ballots.add(new Ballot(Arrays.asList(1, 1, 1, 0, 0, 0)));
-        ballots.add(new Ballot(Arrays.asList(1, 0, 0, 1, 0, 1)));
-        ballots.add(new Ballot(Arrays.asList(0, 1, 0, 0, 1, 0)));
-        ballots.add(new Ballot(Arrays.asList(0, 0, 1, 0, 1, 0)));
-        ballots.add(new Ballot(Arrays.asList(0, 0, 0, 0, 0, 1)));
-        ballots.add(new Ballot(Arrays.asList(1, 0, 0, 1, 1, 0)));
-        ballots.add(new Ballot(Arrays.asList(0, 0, 1, 1, 0, 0)));
-        ballots.add(new Ballot(Arrays.asList(1, 0, 1, 1, 0, 0)));
-        ballots.add(new Ballot(Arrays.asList(0, 1, 0, 0, 1, 1)));
+        ballots.add(new Ballot(Arrays.asList(0, 1, 2)));
+        ballots.add(new Ballot(Arrays.asList(0, 3, 5)));
+        ballots.add(new Ballot(Arrays.asList(1, 4)));
+        ballots.add(new Ballot(Arrays.asList(2, 4)));
+        ballots.add(new Ballot(Arrays.asList(5)));
+        ballots.add(new Ballot(Arrays.asList(0, 3, 4)));
+        ballots.add(new Ballot(Arrays.asList(2, 3)));
+        ballots.add(new Ballot(Arrays.asList(0, 2, 3)));
+        ballots.add(new Ballot(Arrays.asList(1, 4, 5)));
     }
 
     @Test
@@ -52,12 +56,14 @@ public class MVTest {
         mv.runElection();
         List<Candidate> winners = mv.getElectedList();
         assertEquals(3, winners.size());
+        
         boolean isShanaWinner = false, isMaiWinner = false, isAhmedWinner = false;
         for (Candidate c : winners) {
             if (c.getName().equals("Shana")) isShanaWinner = true;
             if (c.getName().equals("Mai")) isMaiWinner = true;
             if (c.getName().equals("Ahmed")) isAhmedWinner = true;
         }
+        
         assertTrue(isShanaWinner);
         assertTrue(isMaiWinner);
         assertTrue(isAhmedWinner);
@@ -70,17 +76,19 @@ public class MVTest {
         List<Candidate> sorted = mv.sortCandidates();
         int lastVoteCount = Integer.MAX_VALUE;
         for (Candidate c : sorted) {
-            assertTrue(c.getVoteCount() <= lastVoteCount);
+            assertTrue("Candidates should be sorted descending by votes", 
+                      c.getVoteCount() <= lastVoteCount);
             lastVoteCount = c.getVoteCount();
         }
     }
 
     @Test
     public void testEmptyBallotIgnored() {
-        ballots.add(new Ballot(Arrays.asList(0, 0, 0, 0, 0, 0)));
+        ballots.add(new Ballot(Arrays.asList()));
         mv = new MV(candidates, ballots, 3, 1);
         mv.countBallot();
         assertEquals(4, candidates.get(0).getVoteCount());
         assertEquals(22, mv.getVote());
     }
+    
 }

@@ -1,13 +1,16 @@
 import org.junit.Before;
 import org.junit.Test;
 import static org.junit.Assert.*;
+
+import java.util.Arrays;
 import java.util.List;
 
 public class CSVProcessorTest {
     
     private CSVProcessor processor;
-    private final String STV_FILE = "Project1/testing/stv_sample.csv";
-    private final String PLURALITY_FILE = "Project1/testing/plurality_sample.csv";
+    private final String STV_FILE = "Project2/testing/stv_sample.csv";
+    private final String PLURALITY_FILE = "Project2/testing/plurality_sample.csv";
+    private final String MV_FILE = "Project2/testing/mv_sample.csv";
     
     @Before
     public void setUp() {
@@ -102,6 +105,41 @@ public class CSVProcessorTest {
         } catch (Exception e) {
             fail("Reflection failed: " + e.getMessage());
         }
+    }
+
+    @Test
+    public void testMVParsing() {
+        processor.clearFiles();
+        processor.addFile(MV_FILE);
+        processor.processFiles();
+
+        assertEquals("Election type should be MV", "MV", processor.getElectionType());
+
+        assertEquals("MV election should have 3 seats", 3, processor.getNumSeats());
+
+        List<Candidate> candidates = processor.getCandidates();
+        assertEquals("Should parse 6 candidates", 6, candidates.size());
+        assertEquals("First MV candidate name", "Shana", candidates.get(0).getName());
+        assertEquals("First MV candidate party", "Green", candidates.get(0).getParty());
+
+        List<Ballot> ballots = processor.getBallotList();
+        assertEquals("Should parse 3 ballots", 3, ballots.size());
+
+        assertEquals(Arrays.asList(0, 1, 2), ballots.get(0).getRankings());
+
+        assertEquals(Arrays.asList(0, 3, 5), ballots.get(1).getRankings());
+
+        assertEquals(Arrays.asList(1, 4), ballots.get(2).getRankings());
+    }
+
+    @Test
+    public void testHeaderParsing() {
+        processor.clearFiles();
+        processor.addFile(PLURALITY_FILE); 
+        processor.processFiles();
+
+        assertEquals("Election type should be PV", "PV", processor.getElectionType());
+        assertEquals("Plurality election should have 2 seats", 2, processor.getNumSeats());
     }
 
 }
