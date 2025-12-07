@@ -13,6 +13,7 @@ import java.util.List;
 public class STV extends Election {
 
     private List<String> distributionReportList = new ArrayList<>();
+    private List<Ballot> invalidBallots = new ArrayList<>();
 
     /**
      * Constructs a new STV election object
@@ -81,15 +82,19 @@ public class STV extends Election {
 
     /**
      * This method filters ballots and only includes those who
-     * have at least 60% of the candidates ranked.
+     * have at least 60% of the candidates ranked. Any invalid ballots
+     * are collected into a separate list.
      * @return The list of valid ballots.
      */
     private List<Ballot> filterBallots() {
         List<Ballot> validBallots = new ArrayList<>();
+        invalidBallots.clear();
         double ballotRequirements = candidates.size() * 0.6;
         for (Ballot b : ballots) {
             if (b.getRankings().size() >= ballotRequirements) {
                 validBallots.add(b);
+            } else {
+            invalidBallots.add(b);
             }
         }
         return validBallots;
@@ -251,5 +256,16 @@ public class STV extends Election {
      */
     public List<String> getDistributionReport() {
         return distributionReportList;
+    }
+
+    
+    /**
+     * Gets the list of the invalid ballots (ballots that
+     * don't contain at least 60% of the candidates ranked).
+     * @return List of the invalid ballots
+     * 
+     */
+    public List<Ballot> getInvalidBallots() {
+        return invalidBallots;
     }
 }

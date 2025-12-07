@@ -57,4 +57,10 @@ public class STVTest {
         assertTrue("Candidate Joe should be on the non-elected list", notElected.stream().anyMatch(c -> c.getName().equals("Joe")));
     }
 
+    @Test
+    public void testFilterBallots() {
+        stv.runElection();
+        List<Ballot> invalid = stv.getInvalidBallots();
+        assertEquals("The invalid ballot list contain one invalid ballot", 1, invalid.size());
+    }
 }
