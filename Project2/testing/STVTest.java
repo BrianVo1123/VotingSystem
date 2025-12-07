@@ -91,4 +91,11 @@ public class STVTest {
             }
         }
     }
+    //testFilterBallot is the ballot filter test that has been used in the testing log.
+    @Test
+    public void testFilterBallots() {
+        stv.runElection();
+        List<Ballot> invalid = stv.getInvalidBallots();
+        assertEquals("The invalid ballot list should contain one invalid ballot", 1, invalid.size());
+    }
 }

@@ -20,7 +20,7 @@
 2. Compile the main classes and tests:
 
 ```bash
-javac -cp .:junit-4.XX.jar Project1/src/*.java Project1/testing/*.java
+javac -cp .:junit-4.XX.jar Project2/src/*.java Project2/testing/*.java
 ```
 
 3. Run the tests:

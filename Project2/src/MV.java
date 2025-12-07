@@ -43,20 +43,20 @@ public class MV extends Election {
      *   - Adds a vote to each candidate with a "1" in their corresponding column
      *   - Tracks the total number of votes cast
      */
-    public void countBallot() {
-        for (Ballot ballot : ballots) {
-            List<Integer> ranking = ballot.getRankings();
-
-            for (int i = 0; i < ranking.size(); i++) {
-                if (ranking.get(i) == 1) {
-                    Candidate candidate = candidates.get(i);
-                    candidate.addBallot(ballot);
-                    candidate.incrementVoteCount();
-                    total_votes++; // total number of 1s counted
-                }
+   public void countBallot() {
+    for (Ballot ballot : ballots) {
+        List<Integer> approvedCandidates = ballot.getRankings(); // Contains ALL approved candidates
+        
+        for (int candidateIndex : approvedCandidates) {
+            if (candidateIndex < candidates.size()) {
+                Candidate candidate = candidates.get(candidateIndex);
+                candidate.addBallot(ballot);
+                candidate.incrementVoteCount();
+                total_votes++; // Count EACH approval
             }
         }
     }
+}
 
     /**
      * Sorts all candidates in descending order according to their vote counts.
@@ -134,39 +134,43 @@ public class MV extends Election {
     public void runElection() {
         countBallot();
         candidates = sortCandidates();
+        electedList.clear();
         
-        for (int i = 0; i < candidates.size(); i++) { 
-            Candidate c = candidates.get(i); 
-
+        boolean[] alreadyElected = new boolean[candidates.size()];
+        
+        for (int i = 0; i < candidates.size() && electedList.size() < numSeats; i++) {
+            if (alreadyElected[i]) continue;
+            
+            Candidate current = candidates.get(i);
             List<Candidate> ties = new ArrayList<>();
-            ties.add(c);
-
-            // Check for tie groups
-            for (int j = 0; j < candidates.size(); j++) { 
+            ties.add(current);
+            
+            // Find all candidates tied with current
+            for (int j = i + 1; j < candidates.size(); j++) {
+                if (alreadyElected[j]) continue;
+                
                 Candidate other = candidates.get(j);
-                if (other != c && other.getVoteCount() == c.getVoteCount()) { 
+                if (other.getVoteCount() == current.getVoteCount()) {
                     ties.add(other);
                 }
             }
-
-            // Unique winner
-            if (ties.size() == 1) { 
-                electedList.add(c); 
-            } 
-            // Tie-breaking situation
-            else { 
+            
+            if (ties.size() == 1) {
+                electedList.add(current);
+                alreadyElected[i] = true;
+            } else {
+                // Handle tie
                 TieBreaker tieBreaker = new TieBreaker();
                 List<Candidate> tieWinners = tieBreaker.pluralityTieDecider(
-                    ties, numSeats - electedList.size()
+                    ties, Math.min(numSeats - electedList.size(), ties.size())
                 );
-
-                for (Candidate tieWinner : tieWinners) { 
-                    if (electedList.size() < numSeats) { 
-                        electedList.add(tieWinner);
+                
+                for (Candidate winner : tieWinners) {
+                    if (electedList.size() < numSeats) {
+                        electedList.add(winner);
+                        int winnerIndex = candidates.indexOf(winner);
+                        if (winnerIndex >= 0) alreadyElected[winnerIndex] = true;
                     }
-                }
-                if (electedList.size() == numSeats) {
-                    break;
                 }
             }
         }
