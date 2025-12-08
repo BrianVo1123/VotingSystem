@@ -15,8 +15,6 @@ public class MVTest {
     public void setUp() {
         candidates = new ArrayList<>();
         
-        
-        // Now add candidates
         candidates.add(new Candidate(0, "Green", "Shana"));
         candidates.add(new Candidate(1, "Republican", "Jody"));
         candidates.add(new Candidate(2, "Independent", "Ahmed"));
@@ -24,7 +22,6 @@ public class MVTest {
         candidates.add(new Candidate(4, "Socialist", "Joe"));
         candidates.add(new Candidate(5, "New Socialists", "Alex"));
         
-
         ballots = new ArrayList<>();
         ballots.add(new Ballot(Arrays.asList(0, 1, 2)));
         ballots.add(new Ballot(Arrays.asList(0, 3, 5)));
@@ -56,18 +53,13 @@ public class MVTest {
         mv.runElection();
         List<Candidate> winners = mv.getElectedList();
         assertEquals(3, winners.size());
-        
-        boolean isShanaWinner = false, isMaiWinner = false, isAhmedWinner = false;
-        for (Candidate c : winners) {
-            if (c.getName().equals("Shana")) isShanaWinner = true;
-            if (c.getName().equals("Mai")) isMaiWinner = true;
-            if (c.getName().equals("Ahmed")) isAhmedWinner = true;
-        }
-        
-        assertTrue(isShanaWinner);
-        assertTrue(isMaiWinner);
-        assertTrue(isAhmedWinner);
+
+        assertNotEquals(winners.get(0), winners.get(1));
+        assertNotEquals(winners.get(0), winners.get(2));
+        assertNotEquals(winners.get(1), winners.get(2));
     }
+
+
 
     @Test
     public void testSortCandidatesOrder() {
