@@ -227,9 +227,6 @@ public class UserGUI implements ActionListener {
   public UserGUI(){
 //        FlatIntelliJLaf.setup(); //setup look&feel
 
-
-
-
       shuffle = new VarHolder<>(true);
     
       frame = new JFrame();
@@ -238,52 +235,25 @@ public class UserGUI implements ActionListener {
       frame.setLayout(null);
       frame.setTitle("4801 - Voting System GUI");
 
-
-
-
       this.windowSizer = new WindowSizer(this.frame);
       this.frame.addComponentListener(windowSizer);
-
-
-
 
       Label csvInputLabel = new Label("CSV Input:");
       csvInputLabel.setBounds(5,5,100,10);
 
-
-
-
-      // csvInput = new TextField("csv files: file1, file2, file3,...");
-      // csvListener = new TextListener(csvInput);
-      // csvInput.addFocusListener(csvListener);
-      // csvInput.setBounds(5,25,390,40);
       selectFilesButton = new JButton("Select CSV Files");
       selectFilesButton.setBounds(250,25,150,30);
       selectFilesButton.setActionCommand("selectFiles");
       selectFilesButton.addActionListener(this);
 
-
-
-
       selectedFilesLabel = new JLabel("No files selected");
       selectedFilesLabel.setBounds(5,25,250,30);
       selectedFilesLabel.setBorder(BorderFactory.createEtchedBorder());
-
-
-
-
-    
-
-
-
 
       numSeatsInput = new TextField("Number of seats, eg: 4");
       seatsListener = new TextListener(numSeatsInput);
       numSeatsInput.addFocusListener(seatsListener);
       numSeatsInput.setBounds(5, 70, 250, 20);
-
-
-
 
       toggleShuffleButton = new Button();
       toggleShuffleButton.setLabel("Shuffle");
@@ -293,13 +263,6 @@ public class UserGUI implements ActionListener {
       toggleShuffleButton.addActionListener(buttonDisplay);
 //        toggleShuffleButton.setBounds(5, 70, 390, 20);
       toggleShuffleButton.setBounds(135, 110, 125, 20);
-
-
-
-
-
-
-
 
       Label typeSelectorLabel = new Label("Election Type");
       typeSelectorLabel.setBounds(5,95,125,10);
@@ -311,10 +274,8 @@ public class UserGUI implements ActionListener {
       toggleInputs.addActionListener(useFileToggler);
       toggleInputs.setBounds(260, 70, 140, 20);
 
-
-
       exportChooser = new JFileChooser();
-      exportChooser.setFileFilter(new FileNameExtensionFilter("Text File", ".txt"));
+      exportChooser.setFileFilter(new FileNameExtensionFilter("Text File", "txt"));
       Button generateReport = new Button("Generate Report");
       generateReport.setActionCommand("generateReport");
       generateReport.addActionListener(this);
@@ -322,46 +283,21 @@ public class UserGUI implements ActionListener {
       generateReport.setBounds(265, 350, 125, 20);
       generateReport.setBackground(Color.PINK);
 
-
-
-
       Button generateWinners = new Button("Calculate Winners");
       generateWinners.setActionCommand("calculateWinners");
       generateWinners.addActionListener(this);
       generateWinners.setBounds(265, 110, 125, 20);
       generateWinners.setBackground(Color.pink);
 
-
-
-
       this.menuBar = new JMenuBar();
       JMenu help = new JMenu("Help");
-//        Button helpButton = new Button("Help");
-//        helpButton.setSize(100,20);
-//        helpButton.setActionCommand("help");
-//        helpButton.addActionListener(this);
-//        help.add(helpButton);
-
-
-
-
       JMenuItem guide = new JMenuItem("Guide");
       guide.setActionCommand("help");
       guide.addActionListener(this);
       help.add(guide);
       menuBar.add(help);
-
-
-
-
       frame.setJMenuBar(menuBar);
 
-
-
-
-//        JPanel b = new JPanel();
-//        b.setBounds(5,135,395,210);
-//        b.setBackground(Color.pink);
       output = new JTextPane();
       output.setText("Hello!\n\n");
       output.setEditable(false);
@@ -369,24 +305,7 @@ public class UserGUI implements ActionListener {
       output.setBounds(5,135, 395,210);
       output.setBackground(Color.lightGray);
 
-
-
-
       frame.add(output);
-//        outputPane.add(output);
-
-
-
-
-
-
-
-
-//        col.addElement(csvInput);
-//        col.addElement(csvInputLabel);
-//        col.addElement(toggle);
-//        frame.add(panel);
-      // frame.add(csvInput);
       frame.add(csvInputLabel);
       frame.add(selectFilesButton);
       frame.add(selectedFilesLabel);
@@ -399,13 +318,6 @@ public class UserGUI implements ActionListener {
       frame.add(toggleInputs);
 //        frame.add(b);
       this.helpListener = new HelpListener();
-
-
-
-
-
-
-
 
       this.windowSizer.addComponent(csvInputLabel);
       // this.windowSizer.addComponent(csvInput);
@@ -441,24 +353,36 @@ public class UserGUI implements ActionListener {
   }
 
 
-
-
+    /**
+     * Handles GUI interactions, Called when an action is performed (button pressed, etc.)
+     * @param e the event to be processed
+     */
   @Override
   public void actionPerformed(ActionEvent e) {
 //        this.println(e.getActionCommand());
       if(e.getActionCommand().equals("toggleShuffle")){
           this.shuffle.setValue(!shuffle.getValue());
       } else if (e.getActionCommand().equals("generateReport")) {
+          Election election = CalculateWinnerCalled();
+          if(election==null){
+              return;
+          }
           exportChooser.setDialogTitle("Save Exported Data");
+          exportChooser.setSelectedFile(new File(
+                  election.getElectionType() + "Election" +
+                          java.time.ZonedDateTime.now().getDayOfMonth() + "-" +
+                          java.time.ZonedDateTime.now().getMonthValue() + "-" +
+                          java.time.ZonedDateTime.now().getYear() + ".txt"
+          )); //set default name
           exportChooser.setCurrentDirectory(new File("./"));
           int userSelection = exportChooser.showSaveDialog(null);
           if (userSelection == 1) {
               return;
           }
           if (!exportChooser.getSelectedFile().getAbsolutePath().endsWith(".txt")) {
-              exportCalled(exportChooser.getSelectedFile().getAbsolutePath() + ".txt");
+              exportCalled(exportChooser.getSelectedFile().getAbsolutePath() + ".txt", election);
           } else {
-              exportCalled(exportChooser.getSelectedFile().getAbsolutePath());
+              exportCalled(exportChooser.getSelectedFile().getAbsolutePath() , election);
           }
       } else if (e.getActionCommand().equals("calculateWinners")) {
               CalculateWinnerCalled();
@@ -564,8 +488,7 @@ public class UserGUI implements ActionListener {
    * @param path, contains absolute path that user has selected for output,
    *              will end with .txt, enforced by GUI
    */
-  private void exportCalled(String path){
-      Election election = CalculateWinnerCalled();
+  private void exportCalled(String path, Election election){
       if(election == null){
           return;
       }
@@ -575,6 +498,15 @@ public class UserGUI implements ActionListener {
           sendError("Failed to send report");
       } else {
           this.println("Successfully sent report!");
+      }
+      if(election.electionType.equals("STV")){
+          String ballotPath = path.substring(0,Math.max(path.lastIndexOf("\\"), path.lastIndexOf("/"))+1);
+          ballotPath += "STVBallotErrors" +
+                  java.time.ZonedDateTime.now().getDayOfMonth() + "-" +
+                  java.time.ZonedDateTime.now().getMonthValue() + "-" +
+                  java.time.ZonedDateTime.now().getYear() + ".txt";
+          this.println("Sending Ballot Errors to: " + Path.of(ballotPath).toAbsolutePath().toString());
+          rg.sendBallotReport(ballotPath);
       }
   }
   private Election CalculateWinnerCalled(){
@@ -630,8 +562,6 @@ public class UserGUI implements ActionListener {
   }
 
 
-
-
   /**
    * Handles processing of csv files, stores data for other functions,
    *          called by CalculateWinnerCalled() or exportCalled()
@@ -647,92 +577,40 @@ public class UserGUI implements ActionListener {
   }
 }
 
-
-
-
+/**
+ * Subclass, listens to help window so program can avoid opening multiple instances
+ */
 class HelpListener implements  WindowListener {
   private boolean currentlyOpen = false;
   @Override
   public void windowOpened(WindowEvent e) {
       this.currentlyOpen = true;
   }
-
-
-
-
   @Override
   public void windowClosing(WindowEvent e) {
       System.out.println("window closed");
       this.currentlyOpen = false;
       e.getWindow().removeWindowListener(this);
   }
-
-
-
-
   @Override
-  public void windowClosed(WindowEvent e) {
-
-
-
-
-  }
-
-
-
-
+  public void windowClosed(WindowEvent e) {}
   @Override
-  public void windowIconified(WindowEvent e) {
-
-
-
-
-  }
-
-
-
-
+  public void windowIconified(WindowEvent e) {}
   @Override
-  public void windowDeiconified(WindowEvent e) {
-
-
-
-
-  }
-
-
-
-
+  public void windowDeiconified(WindowEvent e) {}
   @Override
-  public void windowActivated(WindowEvent e) {
-
-
-
-
-  }
-
-
-
-
+  public void windowActivated(WindowEvent e) {}
   @Override
-  public void windowDeactivated(WindowEvent e) {
-
-
-
-
-  }
-
-
-
-
+  public void windowDeactivated(WindowEvent e) {}
   public boolean getIsHelpOpen(){
       return currentlyOpen;
   }
 }
 
 
-
-
+/**
+ * Subclass to handle default text display in text entry boxes
+ */
 class TextListener implements FocusListener {
   private boolean isEmpty;
   private final String defaultText;
@@ -771,8 +649,10 @@ class TextListener implements FocusListener {
 }
 
 
-
-
+/**
+ * Subclass to handle updating gui elements when state changes
+ * @param <T> type of data stored as state
+ */
 class stateDisplay<T> implements ActionListener {
   private final Button button;
   private final String defaultText;
@@ -792,32 +672,21 @@ class stateDisplay<T> implements ActionListener {
   }
 }
 
-
-
-
+/**
+ * Holds a variable, used to pass references to primitives between classes
+ * @param <T> variable to hold
+ */
 class VarHolder<T> {
   private T value;
   public VarHolder(T val){
       value = val;
   }
-
-
-
-
   public T getValue() {
       return value;
   }
-
-
-
-
   public void setValue(T val) {
       this.value = val;
   }
-
-
-
-
   @Override
   public String toString() {
       return value.toString();
@@ -897,12 +766,9 @@ class helpWindow extends JFrame implements ActionListener {
 }
 
 
-
-
-
-
-
-
+/**
+ * Subclass to handle window resizing
+ */
 class WindowSizer extends ComponentAdapter {
   private final List<Component> components;
   private final List<Rectangle> bounds;
@@ -949,6 +815,9 @@ class WindowSizer extends ComponentAdapter {
   }
 }
 
+/**
+ * Subclass to handle toggling gui elements
+ */
 class InputToggler implements ActionListener {
     private VarHolder<Boolean> toggled;
     private List<Component> components;
@@ -994,7 +863,7 @@ class InputToggler implements ActionListener {
     }
 }
 
-class ToggleData{
+class ToggleData{ //simple data class, to make life easier
     public boolean focusable;
     public boolean enabled;
     public Color background;
