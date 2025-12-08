@@ -135,6 +135,7 @@ public class MV extends Election {
         countBallot();
         candidates = sortCandidates();
         electedList.clear();
+        nonElectedList.clear();
         
         boolean[] alreadyElected = new boolean[candidates.size()];
         
@@ -174,5 +175,7 @@ public class MV extends Election {
                 }
             }
         }
+        nonElectedList.addAll(candidates);
+        nonElectedList.removeAll(electedList);
     }
 }

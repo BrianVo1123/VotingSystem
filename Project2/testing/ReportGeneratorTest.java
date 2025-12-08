@@ -3,6 +3,7 @@ import org.junit.Test;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -14,7 +15,7 @@ public class ReportGeneratorTest {
     private final String[] namesLast = {"Holden","Vo","Halzanov","Mahamud","Awad","Elison","Sohn"};
     private final String[] parties = {"Democratic", "Republican", "Independent", "American", "Freedom"};
     private final Random random = new Random();
-    private final String[] types = {"Plurality", "STV"};
+    private final String[] types = {"Plurality", "STV", "MV"};
     private int nextCandidateID = 0;
     private Candidate getRandomCandidate(){
         return new Candidate(
@@ -61,14 +62,14 @@ public class ReportGeneratorTest {
         }
         rg.setWinners(winners);
         rg.setLosers(losers);
-        rg.setElectionType(types[random.nextInt(2)]);
+        rg.setElectionType(types[random.nextInt(types.length)]);
         rg.setNumSeats(w);
         return rg;
     }
     @Test
     public void formatTest(){
         ReportGenerator rg = new ReportGenerator();
-        String type = types[random.nextInt(2)];
+        String type = types[random.nextInt(types.length)];
         int numSeats = random.nextInt(200);
         LocalDateTime time = rg.getElectionTime();
         rg.setElectionType(type);
@@ -118,8 +119,8 @@ public class ReportGeneratorTest {
     public void sendReportTest(){
         ReportGenerator rg = createRandomRG(100,100);
 
-        String TEST_PATH = "Project1/testing/test.txt";
-        System.out.println("sending report to: " + TEST_PATH);
+        String TEST_PATH = "testing/test.txt";
+        System.out.println("sending report to: " + Path.of(TEST_PATH).toAbsolutePath().toString());
         if(!rg.sendReport(TEST_PATH)){
             fail("error sending report");
         }
@@ -127,12 +128,12 @@ public class ReportGeneratorTest {
         try {
             File fp = new File(TEST_PATH);
             FileReader reader = new FileReader(fp);
-            char[] buf = new char[rg.format().length()];
+            char[] buf = new char[rg.getOutput().length()];
             reader.read(buf);
             System.out.println("from file:\n"+new String(buf));
-            System.out.println("expecting:\n"+rg.format());
+            System.out.println("expecting:\n"+rg.getOutput());
             reader.close();
-            assertEquals(rg.format(), new String(buf));
+            assertEquals(rg.getOutput(), new String(buf));
         } catch (IOException e) {
             fail("IOException: " + e);
         }
@@ -141,8 +142,8 @@ public class ReportGeneratorTest {
     public void sendReportTest(int n){
         ReportGenerator rg = createRandomRG(n,n);
 
-        String TEST_PATH = "out/test.txt";
-        System.out.println("sending report to: " + TEST_PATH);
+        String TEST_PATH = "testing/test.txt";
+        System.out.println("sending report to: " + Path.of(TEST_PATH).toAbsolutePath().toString());
         if(!rg.sendReport(TEST_PATH)){
             fail("error sending report");
         }
@@ -150,12 +151,12 @@ public class ReportGeneratorTest {
         try {
             File fp = new File(TEST_PATH);
             FileReader reader = new FileReader(fp);
-            char[] buf = new char[rg.format().length()];
+            char[] buf = new char[rg.getOutput().length()];
             reader.read(buf);
             System.out.println("from file:\n"+new String(buf));
-            System.out.println("expecting:\n"+rg.format());
+            System.out.println("expecting:\n"+rg.getOutput());
             reader.close();
-            assertEquals(rg.format(), new String(buf));
+            assertEquals(rg.getOutput(), new String(buf));
         } catch (IOException e) {
             fail("IOException: " + e);
         }
@@ -165,7 +166,7 @@ public class ReportGeneratorTest {
     public void testManyFormats(){
         for(int j=1; j<100; j++){
             ReportGenerator rg = new ReportGenerator();
-            String type = types[random.nextInt(2)];
+            String type = types[random.nextInt(types.length)];
             int w = random.nextInt(j);
             int l = random.nextInt(j);
             int numSeats = w;
@@ -242,9 +243,10 @@ public class ReportGeneratorTest {
         e.runElection();
         int num_invalid = e.getInvalidBallots().size();
         String cString = String.join("\n", e.getDistributionReport());
+        if (!cString.isEmpty()) cString += "\n";
         ReportGenerator rg = new ReportGenerator(e);
         String expected = String.format(
-                "%s\n%d invalid ballots\n", cString, num_invalid
+                "%s%d invalid ballots\n", cString, num_invalid
         );
         assertEquals(expected, rg.specialFormat());
     }
