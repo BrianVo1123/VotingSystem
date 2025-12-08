@@ -78,6 +78,34 @@ public class ReportGenerator {
         return true;
     }
 
+    public boolean sendBallotReport(String path){
+        try {
+            File fp = new File(path);
+            FileWriter writer = new FileWriter(fp);
+            StringBuilder res = new StringBuilder();
+            for (Ballot b : invalidBallots){
+                res.append("Ballot id: ").append(b.getBallotID()).append(", Rankings: ");
+                for(int i = 0; i<b.getRankings().size(); i++){
+                    res.append(b.getRankings().get(i));
+                    if(i != b.getRankings().size()-1){
+                        res.append(", ");
+                    }
+                }
+                res.append("\n");
+            }
+            writer.write(res.toString());
+            writer.flush();
+            writer.close();
+        } catch (IOException e) {
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Formats output based on election type
+     * @return String containing formatted data
+     */
     public String getOutput(){
         String res = this.format();
         if(this.electionType.equals("STV")){
@@ -176,6 +204,10 @@ public class ReportGenerator {
         return res.toString();
     }
 
+    /**
+     * Handles special formatting for STV only info
+     * @return String containing formatted data
+     */
     public String specialFormat(){
         if(!this.electionType.equals("STV")){
             return "";
@@ -184,7 +216,11 @@ public class ReportGenerator {
         for (String line : this.distributionReportList){
             res.append(line).append("\n");
         }
-        res.append(this.invalidBallots.size()).append(" invalid ballots\n");
+        if(this.invalidBallots.size() == 1){
+            res.append("1 invalid ballot\n");
+        } else{
+            res.append(this.invalidBallots.size()).append(" invalid ballots\n");
+        }
         return res.toString();
     }
 }

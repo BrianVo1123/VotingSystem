@@ -1,0 +1,16 @@
+STV election
+2025-12-08 | 15:56:56.2087454
+Candidates:
+[Shana, Green], [Jody, Republican], [Ahmed, Independent], [Mai, Democrat]
+
+Number of candidates: 4
+Number of seats: 3
+Elected: [Shana, Green], [Jody, Republican], [Ahmed, Independent]
+Non-Elected: [Mai, Democrat]
+Round 1 distribution:
+Shana: 1 votes
+Jody: 1 votes
+Ahmed: 1 votes
+Mai: 0 votes
+
+1 invalid ballot
