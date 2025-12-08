@@ -15,7 +15,7 @@ public class ReportGeneratorTest {
     private final String[] namesLast = {"Holden","Vo","Halzanov","Mahamud","Awad","Elison","Sohn"};
     private final String[] parties = {"Democratic", "Republican", "Independent", "American", "Freedom"};
     private final Random random = new Random();
-    private final String[] types = {"Plurality", "STV"};
+    private final String[] types = {"Plurality", "STV", "MV"};
     private int nextCandidateID = 0;
     private Candidate getRandomCandidate(){
         return new Candidate(
@@ -62,14 +62,14 @@ public class ReportGeneratorTest {
         }
         rg.setWinners(winners);
         rg.setLosers(losers);
-        rg.setElectionType(types[random.nextInt(2)]);
+        rg.setElectionType(types[random.nextInt(types.length)]);
         rg.setNumSeats(w);
         return rg;
     }
     @Test
     public void formatTest(){
         ReportGenerator rg = new ReportGenerator();
-        String type = types[random.nextInt(2)];
+        String type = types[random.nextInt(types.length)];
         int numSeats = random.nextInt(200);
         LocalDateTime time = rg.getElectionTime();
         rg.setElectionType(type);
@@ -166,7 +166,7 @@ public class ReportGeneratorTest {
     public void testManyFormats(){
         for(int j=1; j<100; j++){
             ReportGenerator rg = new ReportGenerator();
-            String type = types[random.nextInt(2)];
+            String type = types[random.nextInt(types.length)];
             int w = random.nextInt(j);
             int l = random.nextInt(j);
             int numSeats = w;
@@ -243,9 +243,10 @@ public class ReportGeneratorTest {
         e.runElection();
         int num_invalid = e.getInvalidBallots().size();
         String cString = String.join("\n", e.getDistributionReport());
+        if (!cString.isEmpty()) cString += "\n";
         ReportGenerator rg = new ReportGenerator(e);
         String expected = String.format(
-                "%s\n%d invalid ballots\n", cString, num_invalid
+                "%s%d invalid ballots\n", cString, num_invalid
         );
         assertEquals(expected, rg.specialFormat());
     }

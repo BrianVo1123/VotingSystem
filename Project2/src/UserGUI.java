@@ -10,6 +10,7 @@ import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 import java.awt.*;
 import java.awt.event.*;
+import java.beans.PropertyChangeListener;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.PrintStream;
@@ -42,7 +43,8 @@ public class UserGUI implements ActionListener {
 
 
   private final JFileChooser exportChooser;
-
+  private VarHolder<Boolean> useFiles = new VarHolder<>(false);
+  private final InputToggler useFileToggler = new InputToggler(useFiles);
 
 
 
@@ -158,6 +160,9 @@ public class UserGUI implements ActionListener {
    * @return boolean, true if all inputs are valid, false otherwise
    */
   private boolean validateInputs(){ //this should be called at the beginning of election processing
+      if(this.useFiles.getValue()){
+          return validateInputFiles();
+      }
       boolean res = true;
       res &= validateElectionTypeInput();
       res &= validateInputFiles();
@@ -302,6 +307,9 @@ public class UserGUI implements ActionListener {
       this.typeSelector = new JComboBox<>(items);
       typeSelector.setBounds(5,110,125,20);
 
+      JToggleButton toggleInputs = new JToggleButton("Use File Info", !useFiles.getValue());
+      toggleInputs.addActionListener(useFileToggler);
+      toggleInputs.setBounds(260, 70, 140, 20);
 
 
 
@@ -388,6 +396,7 @@ public class UserGUI implements ActionListener {
       frame.add(generateReport);
       frame.add(numSeatsInput);
       frame.add(generateWinners);
+      frame.add(toggleInputs);
 //        frame.add(b);
       this.helpListener = new HelpListener();
 
@@ -402,15 +411,20 @@ public class UserGUI implements ActionListener {
       // this.windowSizer.addComponent(csvInput);
       this.windowSizer.addComponent(selectedFilesLabel);
       this.windowSizer.addComponent(selectFilesButton);
+      this.windowSizer.addComponent(typeSelectorLabel);
       this.windowSizer.addComponent(typeSelector);
       this.windowSizer.addComponent(numSeatsInput);
       this.windowSizer.addComponent(generateReport);
       this.windowSizer.addComponent(generateWinners);
       this.windowSizer.addComponent(output);
       this.windowSizer.addComponent(toggleShuffleButton);
+      this.windowSizer.addComponent(toggleInputs);
 
-
-
+      this.useFileToggler.addComponent(numSeatsInput);
+      this.useFileToggler.addComponent(typeSelector);
+      this.useFileToggler.addComponent(toggleShuffleButton);
+      this.useFileToggler.addComponent(typeSelectorLabel);
+      this.useFileToggler.toggle();
 
       frame.setVisible(true);
   }
@@ -556,6 +570,12 @@ public class UserGUI implements ActionListener {
           return;
       }
       ReportGenerator rg = new ReportGenerator(election);
+      this.println("Sending report to: " + Path.of(path).toAbsolutePath().toString());
+      if(!rg.sendReport(path)){
+          sendError("Failed to send report");
+      } else {
+          this.println("Successfully sent report!");
+      }
   }
   private Election CalculateWinnerCalled(){
       if(!this.validateInputs()){
@@ -584,9 +604,10 @@ public class UserGUI implements ActionListener {
   private Election getElection(CSVProcessor processor) {
       List<Candidate> candidates = processor.getCandidates();
       List<Ballot> ballots = processor.getBallotList();
-      int numSeats = Integer.parseInt(this.numSeatsInput.getText());
+      int numSeats = this.useFiles.getValue() ? processor.getNumSeats() : Integer.parseInt(this.numSeatsInput.getText());
       Election election;
-      if(this.typeSelector.getSelectedItem().equals("STV")){
+      String electionType = this.useFiles.getValue() ? processor.getElectionType() : this.typeSelector.getSelectedItem().toString();
+      if(electionType.equals("STV")){
           election = new STV(
                   candidates,
                   ballots,
@@ -594,7 +615,7 @@ public class UserGUI implements ActionListener {
                   shuffle.getValue(),
                   processor.getNumFiles()
           );
-      } else if(this.typeSelector.getSelectedItem().equals("MV")) {
+      } else if(electionType.equals("MV")) {
           election = new MV(
                   candidates,
                   ballots,
@@ -928,7 +949,58 @@ class WindowSizer extends ComponentAdapter {
   }
 }
 
+class InputToggler implements ActionListener {
+    private VarHolder<Boolean> toggled;
+    private List<Component> components;
+    private List<ToggleData> defaults;
+    public InputToggler(VarHolder<Boolean> bool_storage){
+        components = new LinkedList<>();
+        defaults = new LinkedList<>();
+        toggled = bool_storage;
+    }
+    public void addComponent(Component c){
+        components.add(c);
+        defaults.add(
+                new ToggleData(c.isFocusable(), c.isEnabled(), c.getBackground())
+        );
+    }
+    private void setOff(){
+        for (Component c : components){
+            c.setFocusable(false);
+            c.setEnabled(false);
+            c.setBackground(c.getBackground().darker());
+        }
+    }
+    private void restoreDefault(){
+        for (int i =0; i< components.size(); i++){
+            Component c = components.get(i);
+            c.setFocusable(defaults.get(i).focusable);
+            c.setEnabled(defaults.get(i).enabled);
+            c.setBackground(defaults.get(i).background);
+        }
+    }
+    public void toggle(){
+        toggled.setValue(!toggled.getValue());
+        if(toggled.getValue()){
+            this.setOff();
+        } else {
+            this.restoreDefault();
+        }
+    }
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        toggle();
+        ((JToggleButton) e.getSource()).setSelected(toggled.getValue());
+    }
+}
 
-
-
-
+class ToggleData{
+    public boolean focusable;
+    public boolean enabled;
+    public Color background;
+    public ToggleData(boolean focusable, boolean enabled, Color background){
+        this.focusable = focusable;
+        this.enabled = enabled;
+        this.background = background;
+    }
+}
