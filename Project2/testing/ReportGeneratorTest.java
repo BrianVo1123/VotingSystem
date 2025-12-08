@@ -137,6 +137,30 @@ public class ReportGeneratorTest {
         }
     }
 
+    @Test
+    public void sendBallotsTest(){
+        ReportGenerator rg = createRandomRG(100,100);
+
+        String TEST_PATH = "testing/test.txt";
+        System.out.println("sending report to: " + Path.of(TEST_PATH).toAbsolutePath().toString());
+        if(!rg.sendBallotReport(TEST_PATH)){
+            fail("error sending report");
+        }
+
+        try {
+            File fp = new File(TEST_PATH);
+            FileReader reader = new FileReader(fp);
+            char[] buf = new char[rg.getBallots().length()];
+            reader.read(buf);
+            System.out.println("from file:\n"+new String(buf));
+            System.out.println("expecting:\n"+rg.getBallots());
+            reader.close();
+            assertEquals(rg.getBallots(), new String(buf));
+        } catch (IOException e) {
+            fail("IOException: " + e);
+        }
+    }
+
     public void sendReportTest(int n){
         ReportGenerator rg = createRandomRG(n,n);
 
@@ -244,7 +268,7 @@ public class ReportGeneratorTest {
         if (!cString.isEmpty()) cString += "\n";
         ReportGenerator rg = new ReportGenerator(e);
         String expected = String.format(
-                "%s%d invalid ballots\n", cString, num_invalid
+                "%s%d invalid ballot%s\n", cString, num_invalid, (num_invalid == 1)? "" : "s"
         );
         assertEquals(expected, rg.specialFormat());
     }
@@ -273,7 +297,7 @@ public class ReportGeneratorTest {
         if(!cString.isEmpty()) cString += "\n";
         ReportGenerator rg = new ReportGenerator(e);
         String expected = String.format(
-                "%s%d invalid ballots\n", cString, num_invalid
+                "%s%d invalid ballot%s\n", cString, num_invalid, (num_invalid == 1)? "" : "s"
         );
         assertEquals(expected, rg.specialFormat());
         return (expected.equals(rg.specialFormat()));

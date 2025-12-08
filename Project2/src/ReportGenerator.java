@@ -78,22 +78,27 @@ public class ReportGenerator {
         return true;
     }
 
+    public String getBallots(){
+        StringBuilder res = new StringBuilder();
+        for (Ballot b : invalidBallots){
+            res.append("Ballot id: ").append(b.getBallotID()).append(", Rankings: ");
+            for(int i = 0; i<b.getRankings().size(); i++){
+                res.append(b.getRankings().get(i));
+                if(i != b.getRankings().size()-1){
+                    res.append(", ");
+                }
+            }
+            res.append("\n");
+        }
+        return res.toString();
+    }
+
     public boolean sendBallotReport(String path){
         try {
             File fp = new File(path);
             FileWriter writer = new FileWriter(fp);
-            StringBuilder res = new StringBuilder();
-            for (Ballot b : invalidBallots){
-                res.append("Ballot id: ").append(b.getBallotID()).append(", Rankings: ");
-                for(int i = 0; i<b.getRankings().size(); i++){
-                    res.append(b.getRankings().get(i));
-                    if(i != b.getRankings().size()-1){
-                        res.append(", ");
-                    }
-                }
-                res.append("\n");
-            }
-            writer.write(res.toString());
+            String res = getBallots();
+            writer.write(res);
             writer.flush();
             writer.close();
         } catch (IOException e) {
