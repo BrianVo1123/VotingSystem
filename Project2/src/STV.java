@@ -265,7 +265,6 @@ public class STV extends Election {
      * @return List of the invalid ballots
      * 
      */
-
     public List<Ballot> getInvalidBallots() {
         return invalidBallots;
     }
