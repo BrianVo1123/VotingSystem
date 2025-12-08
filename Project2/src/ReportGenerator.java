@@ -1,6 +1,4 @@
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.LinkedList;
@@ -19,6 +17,7 @@ public class ReportGenerator {
     private final LocalDateTime electionTime = LocalDateTime.now();
     private List<String> distributionReportList = new LinkedList<>();
     private List<Ballot> invalidBallots = new LinkedList<>();
+    private String displayString;
 
     public ReportGenerator(){
         winners = new LinkedList<>();
@@ -53,6 +52,13 @@ public class ReportGenerator {
             this.distributionReportList = stvElection.getDistributionReport();
             this.invalidBallots = stvElection.getInvalidBallots();
         }
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream newOut = new PrintStream(baos);
+        System.setOut(newOut);
+        e.displayResults();
+        System.setOut(originalOut);
+        this.displayString = (baos.toString());
     }
     /**
      * Sends report to file at given path
@@ -125,6 +131,9 @@ public class ReportGenerator {
      * @return String containing output
      */
     public String format() {
+        if(electionType.equals("MV")){
+            return displayString;
+        }
         StringBuilder res = new StringBuilder();
         res.append(electionType).append(" election\n");
         res.append(electionTime.format(DateTimeFormatter.ISO_LOCAL_DATE))

@@ -1,8 +1,6 @@
 import org.junit.Test;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -62,14 +60,14 @@ public class ReportGeneratorTest {
         }
         rg.setWinners(winners);
         rg.setLosers(losers);
-        rg.setElectionType(types[random.nextInt(types.length)]);
+        rg.setElectionType(types[random.nextInt(2)]);
         rg.setNumSeats(w);
         return rg;
     }
     @Test
     public void formatTest(){
         ReportGenerator rg = new ReportGenerator();
-        String type = types[random.nextInt(types.length)];
+        String type = types[random.nextInt(2)];
         int numSeats = random.nextInt(200);
         LocalDateTime time = rg.getElectionTime();
         rg.setElectionType(type);
@@ -166,7 +164,7 @@ public class ReportGeneratorTest {
     public void testManyFormats(){
         for(int j=1; j<100; j++){
             ReportGenerator rg = new ReportGenerator();
-            String type = types[random.nextInt(types.length)];
+            String type = types[random.nextInt(2)];
             int w = random.nextInt(j);
             int l = random.nextInt(j);
             int numSeats = w;
@@ -290,5 +288,41 @@ public class ReportGeneratorTest {
             }
         }
         assertTrue(pass);
+    }
+
+    @Test
+    public void testDisplayString(){
+        String[] display_types = {"MV"};
+        for (int j=0; j< display_types.length; j++){
+            String s = display_types[j];
+            List<Candidate> candidates = new LinkedList<>();
+            for(int i=10; i>=0; i--){
+                candidates.add(getRandomCandidate());
+            }
+            List<Ballot> ballots = new LinkedList<>();
+            for(int i=100; i>=0; i--){
+                ballots.add(getRandomBallot(candidates, s));
+            }
+            Election e = null;
+            if(s.equals("MV")){
+                e = new MV(
+                        candidates,
+                        ballots,
+                        random.nextInt(candidates.size()),
+                        0
+                );
+            } else {
+                fail("test not implemented");
+            }
+            ReportGenerator rg = new ReportGenerator(e);
+            PrintStream originalOut = System.out;
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            PrintStream newOut = new PrintStream(baos);
+            System.setOut(newOut);
+            e.displayResults();
+            System.setOut(originalOut);
+            String displayString = (baos.toString());
+            assertEquals(displayString, rg.format());
+        }
     }
 }
