@@ -5,7 +5,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 /**
- * File Name: code.ReportGenerator.java
+ * File Name: ReportGenerator.java
  * Desciption: Generate the report as a text file.
  * Author: Adam Holden
  */
@@ -27,8 +27,8 @@ public class ReportGenerator {
 
     /**
      * Constructor
-     * @param winners code.Candidate List, containing winners
-     * @param losers code.Candidate List, containing losers
+     * @param winners Candidate List, containing winners
+     * @param losers Candidate List, containing losers
      * @param electionType String, represents election type
      * @param numSeats integer, contains number of seats
      */
@@ -41,7 +41,7 @@ public class ReportGenerator {
 
     /**
      * Constructor from election object
-     * @param e code.Election object to pull data from
+     * @param e Election object to pull data from
      */
     public ReportGenerator(Election e){
         this.winners = e.getElectedList();
@@ -81,7 +81,7 @@ public class ReportGenerator {
     public String getBallots(){
         StringBuilder res = new StringBuilder();
         for (Ballot b : invalidBallots){
-            res.append("code.Ballot id: ").append(b.getBallotID()).append(", Rankings: ");
+            res.append("Ballot id: ").append(b.getBallotID()).append(", Rankings: ");
             for(int i = 0; i<b.getRankings().size(); i++){
                 res.append(b.getRankings().get(i));
                 if(i != b.getRankings().size()-1){
@@ -113,7 +113,7 @@ public class ReportGenerator {
      */
     public String getOutput(){
         String res = this.format();
-        if(this.electionType.equals("code.STV")){
+        if(this.electionType.equals("STV")){
             res += this.specialFormat();
         }
         return res;
@@ -121,7 +121,7 @@ public class ReportGenerator {
 
     /**
      * Sets the winner list
-     * @param winners code.Candidate List
+     * @param winners Candidate List
      */
     public void setWinners(List<Candidate> winners){
         this.winners = new LinkedList<>(winners);
@@ -129,7 +129,7 @@ public class ReportGenerator {
 
     /**
      * sets the loser list
-     * @param losers code.Candidate List
+     * @param losers Candidate List
      */
     public void setLosers(List<Candidate> losers){
         this.losers = new LinkedList<>(losers);
@@ -137,7 +137,7 @@ public class ReportGenerator {
 
     /**
      * Sets the string representing election type
-     * @param electionType String, represents election type (code.STV or code.Plurality)
+     * @param electionType String, represents election type (STV or Plurality)
      */
     public void setElectionType(String electionType){
         this.electionType = electionType;
@@ -164,7 +164,7 @@ public class ReportGenerator {
      * @return String containing output
      */
     public String format() {
-        if(electionType.equals("code.MV")){
+        if(electionType.equals("MV")){
             return displayString;
         }
         StringBuilder res = new StringBuilder();
@@ -210,11 +210,11 @@ public class ReportGenerator {
     }
 
     /**
-     * Handles special formatting for code.STV only info
+     * Handles special formatting for STV only info
      * @return String containing formatted data
      */
     public String specialFormat(){
-        if(!this.electionType.equals("code.STV")){
+        if(!this.electionType.equals("STV")){
             return "";
         }
         StringBuilder res = new StringBuilder();

@@ -3,8 +3,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * File Name: code.STV.java
- * Description: This class is responsible for executing the code.STV algorithm.
+ * File Name: STV.java
+ * Description: This class is responsible for executing the STV algorithm.
  * Author: Najma Mahamud
  */
 public class STV extends Election {
@@ -13,18 +13,18 @@ public class STV extends Election {
     private List<Ballot> invalidBallots = new ArrayList<>();
 
     /**
-     * Constructs a new code.STV election object
+     * Constructs a new STV election object
      * @param candidates List of candidates
      * @param ballots List of ballots
      * @param numSeats Number of seats available
      * @param shuffleEnabled Indicates if ballot shuffling is enabled or not
      */
     public STV(List<Candidate> candidates, List<Ballot> ballots, int numSeats, boolean shuffleEnabled, int fileNum) {
-        super(candidates, ballots, numSeats, shuffleEnabled, "code.STV", fileNum);
+        super(candidates, ballots, numSeats, shuffleEnabled, "STV", fileNum);
     }
 
     /**
-     * Run the code.STV election
+     * Run the STV election
      */
     @Override
     public void runElection() {
@@ -149,7 +149,7 @@ public class STV extends Election {
     }
 
     /**
-     * Decides which candidate will should be eliminated according to code.STV and/or tie breaker rules.
+     * Decides which candidate will should be eliminated according to STV and/or tie breaker rules.
      * @param runningCandidates The list of candidates still active in the election.
      * @return The candidate that should be eliminated
      */

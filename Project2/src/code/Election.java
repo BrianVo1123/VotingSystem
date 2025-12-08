@@ -2,7 +2,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 /**
- * File Name: code.Election.java
+ * File Name: Election.java
  * Description: This class manages the election data and declares methods
  * that some subclasses will use to run the election processes. After the
  * election process finishes, this class can display the final results.
@@ -20,13 +20,13 @@ public abstract class Election {
 
 
     /**
-     * Constructor - constructs a new code.Election object
+     * Constructor - constructs a new Election object
      * @param candidates A list of the candidates running for election
      * @param ballots A list of the ballots cast by voters
      * @param numSeats The number of seats needed to be filled by the election
      * @param shuffleEnabled A toggle for shuffling votes, if True then ballots are
      *  shuffled, else False
-     * @param electionType The type of election process (either code.STV or plurality)
+     * @param electionType The type of election process (either STV or plurality)
      */
     public Election(List<Candidate> candidates, List<Ballot> ballots, int numSeats, boolean shuffleEnabled, String electionType, int fileNum) {
         this.candidates = candidates;
@@ -48,7 +48,7 @@ public abstract class Election {
      * This method displays the election summary results on screen.
      */
     public void displayResults() {
-        System.out.println("code.Election Type: " + electionType);
+        System.out.println("Election Type: " + electionType);
         System.out.println("Number of Candidates: " + candidates.size());
         System.out.println("Number of Ballots: " + ballots.size());
         System.out.println("Number of Seats: " + numSeats);
@@ -117,7 +117,7 @@ public abstract class Election {
 
     /**
      * Get the chosen type of election process
-     * @return electionType The election type could either be "code.STV" or "plurality"
+     * @return electionType The election type could either be "STV" or "plurality"
      */
     public String getElectionType() {
         return electionType;

@@ -1,6 +1,6 @@
 import java.util.*;
 /**
- * File Name: code.Ballot.java
+ * File Name: Ballot.java
  * Description: Represents a ballot in an election system with candidate rankings.
  * Each ballot maintains its own preferences and current state during vote counting.
  * Author: Brian Vo
@@ -86,7 +86,7 @@ public class Ballot {
     }
   
     /**
-     * Reset the ID when it done
+     * Reset the ID when it is done
      */
 
     public static void resetCount(){ 
