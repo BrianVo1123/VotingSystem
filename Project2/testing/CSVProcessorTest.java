@@ -123,12 +123,14 @@ public class CSVProcessorTest {
         assertEquals("First MV candidate party", "Green", candidates.get(0).getParty());
 
         List<Ballot> ballots = processor.getBallotList();
-        assertEquals("Should parse 3 ballots", 3, ballots.size());
+        assertEquals("Should parse 4 ballots", 4, ballots.size());
 
         assertEquals(Arrays.asList(0, 1, 2), ballots.get(0).getRankings());
 
         assertEquals(Arrays.asList(0, 3, 5), ballots.get(1).getRankings());
 
+        assertEquals(Arrays.asList(1, 4), ballots.get(2).getRankings());
+        
         assertEquals(Arrays.asList(1, 4), ballots.get(2).getRankings());
     }
 
