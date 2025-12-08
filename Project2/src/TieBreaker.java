@@ -1,14 +1,13 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 /**
  * File Name: TieBreaker.java
  * Description: This class is responsible for executing an electronic "fair coin toss"
  * that will determine a winner in the case of a tie.
  * Author: Najma Mahamud, and Adam Holden
  */
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
 public class TieBreaker {
     /**
      * Plurality elections' tie breaker.

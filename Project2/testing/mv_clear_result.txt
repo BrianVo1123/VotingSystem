@@ -1,0 +1,9 @@
+MV election
+2025-12-08 | 16:04:57.021737
+Candidates:
+[Jody, Republican], [Joe, Socialist], [Shana, Green], [Ahmed, Independent], [Mai, Democrat], [Alex, New Socialists]
+
+Number of candidates: 6
+Number of seats: 3
+Elected: [Jody, Republican], [Joe, Socialist], [Shana, Green]
+Non-Elected: [Ahmed, Independent], [Mai, Democrat], [Alex, New Socialists]

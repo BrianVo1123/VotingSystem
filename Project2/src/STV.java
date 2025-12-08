@@ -1,15 +1,12 @@
-/**
- * File Name: STV.java
- * Description: This class is responsible for executing the STV algorithm. 
- * Author: Najma Mahamud
- */
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+
 /**
- *  STV voting system implementation
+ * File Name: STV.java
+ * Description: This class is responsible for executing the STV algorithm. 
+ * Author: Najma Mahamud
  */
 public class STV extends Election {
 
@@ -28,7 +25,7 @@ public class STV extends Election {
     }
 
     /**
-     * @brief Run the STV election
+     * Run the STV election
      */
     @Override
     public void runElection() {
