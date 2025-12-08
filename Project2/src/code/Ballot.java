@@ -1,6 +1,6 @@
 import java.util.*;
 /**
- * File Name: Ballot.java
+ * File Name: code.Ballot.java
  * Description: Represents a ballot in an election system with candidate rankings.
  * Each ballot maintains its own preferences and current state during vote counting.
  * Author: Brian Vo

@@ -55,10 +55,10 @@ public class STVTest {
             candidates.size(), elected.size() + notElected.size());
         assertEquals("Number of elected candidates should be equal to seats", 2, elected.size());
 
-        assertTrue("Candidate Shana should be on the elected list", elected.stream().anyMatch(c -> c.getName().equals("Shana")));
-        assertTrue("Candidate Jody should be on the elected list", elected.stream().anyMatch(c -> c.getName().equals("Jody")));
-        assertTrue("Candidate Ahmed should be on the non-elected list", notElected.stream().anyMatch(c -> c.getName().equals("Ahmed")));
-        assertTrue("Candidate Joe should be on the non-elected list", notElected.stream().anyMatch(c -> c.getName().equals("Joe")));
+        assertTrue("code.Candidate Shana should be on the elected list", elected.stream().anyMatch(c -> c.getName().equals("Shana")));
+        assertTrue("code.Candidate Jody should be on the elected list", elected.stream().anyMatch(c -> c.getName().equals("Jody")));
+        assertTrue("code.Candidate Ahmed should be on the non-elected list", notElected.stream().anyMatch(c -> c.getName().equals("Ahmed")));
+        assertTrue("code.Candidate Joe should be on the non-elected list", notElected.stream().anyMatch(c -> c.getName().equals("Joe")));
     }
 
     private List<Ballot> getRandomBallots(int n, int numCandidates){
@@ -86,7 +86,7 @@ public class STVTest {
         for(Candidate c : candidates){
             ballots = c.getBallots();
             for (Ballot b : ballots){
-                System.out.println("Ballot: " + b.toString() + ", num ranked: " + b.getRankings().size() + ((b.getRankings().size() < candidates.size() * 0.6) ? " Invalid!" : " Valid!"));
+                System.out.println("code.Ballot: " + b.toString() + ", num ranked: " + b.getRankings().size() + ((b.getRankings().size() < candidates.size() * 0.6) ? " Invalid!" : " Valid!"));
                 assertFalse(b.getRankings().size() < (candidates.size() * 0.6));
             }
         }

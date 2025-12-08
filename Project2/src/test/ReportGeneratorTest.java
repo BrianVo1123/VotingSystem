@@ -13,7 +13,7 @@ public class ReportGeneratorTest {
     private final String[] namesLast = {"Holden","Vo","Halzanov","Mahamud","Awad","Elison","Sohn"};
     private final String[] parties = {"Democratic", "Republican", "Independent", "American", "Freedom"};
     private final Random random = new Random();
-    private final String[] types = {"Plurality", "STV", "MV"};
+    private final String[] types = {"code.Plurality", "code.STV", "code.MV"};
     private int nextCandidateID = 0;
     private Candidate getRandomCandidate(){
         return new Candidate(
@@ -26,19 +26,19 @@ public class ReportGeneratorTest {
     private Ballot getRandomBallot(List<Candidate> candidates, String etype){
         Ballot res;
         int ranked = random.nextInt(candidates.size());
-        if(etype.equals("STV")){
+        if(etype.equals("code.STV")){
             Set<Integer> chosen = new HashSet<>();
             while(chosen.size() < ranked && chosen.size() < candidates.size()){
                 chosen.add(random.nextInt(candidates.size()));
             }
             res = new Ballot(new LinkedList<>(chosen));
-        } else if (etype.equals("MV")) {
+        } else if (etype.equals("code.MV")) {
             Set<Integer> chosen = new HashSet<>();
             while(chosen.size() < 3 && chosen.size() < candidates.size()){
                 chosen.add(random.nextInt(candidates.size()));
             }
             res = new Ballot(new LinkedList<>(chosen));
-        } else if (etype.equals("Plurality")){
+        } else if (etype.equals("code.Plurality")){
             res = new Ballot(List.of(ranked));
         } else { //invalid type
             return null;
@@ -252,7 +252,7 @@ public class ReportGeneratorTest {
             candidates.add(getRandomCandidate());
         }
         for(int i=random.nextInt(100); i>=0; i--){
-            ballots.add(getRandomBallot(candidates, "STV"));
+            ballots.add(getRandomBallot(candidates, "code.STV"));
         }
         int numseats = random.nextInt(candidates.size());
         STV e = new STV(
@@ -281,7 +281,7 @@ public class ReportGeneratorTest {
             candidates.add(getRandomCandidate());
         }
         for(int i=b; i>=0; i--){
-            ballots.add(getRandomBallot(candidates, "STV"));
+            ballots.add(getRandomBallot(candidates, "code.STV"));
         }
         int numseats = random.nextInt(candidates.size());
         STV e = new STV(
@@ -316,7 +316,7 @@ public class ReportGeneratorTest {
 
     @Test
     public void testDisplayString(){
-        String[] display_types = {"MV"};
+        String[] display_types = {"code.MV"};
         for (int j=0; j< display_types.length; j++){
             String s = display_types[j];
             List<Candidate> candidates = new LinkedList<>();
@@ -328,7 +328,7 @@ public class ReportGeneratorTest {
                 ballots.add(getRandomBallot(candidates, s));
             }
             Election e = null;
-            if(s.equals("MV")){
+            if(s.equals("code.MV")){
                 e = new MV(
                         candidates,
                         ballots,

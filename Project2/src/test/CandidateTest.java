@@ -22,7 +22,7 @@ public class CandidateTest {
     @Test
     public void testEmptyParty() {
         String party = "";
-        String name = "Independent Candidate";
+        String name = "Independent code.Candidate";
         int candidateID = 1;
         Candidate candidate = new Candidate(candidateID, party, name);
 

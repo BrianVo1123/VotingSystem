@@ -4,8 +4,8 @@ import java.io.FileReader;
 import java.io.IOException;
 
 /**
- * File Name: CSVProcessor.java
- * Description: CSVProcessor is a small utility to load election data from a CSV-style file.
+ * File Name: code.CSVProcessor.java
+ * Description: code.CSVProcessor is a small utility to load election data from a CSV-style file.
  *
  * Expected input format:
  * - The first non-empty line contains candidate metadata in the format
@@ -15,9 +15,9 @@ import java.io.IOException;
  *   integer ranks (1 = top preference) or are left empty.
  *
  * The processor builds two lists:
- * - candidates: parsed Candidate objects (order preserved). NOTE: for multiple files the processor
+ * - candidates: parsed code.Candidate objects (order preserved). NOTE: for multiple files the processor
  *    ensures no duplicate candidates and that all files share the same candidate set
- * - ballots: parsed Ballot objects where each Ballot stores a list of
+ * - ballots: parsed code.Ballot objects where each code.Ballot stores a list of
  *    candidate indices in preference order (0-based)
  * Author: Andrei Halzanov
  */
@@ -28,13 +28,13 @@ public class CSVProcessor {
     protected ArrayList<Candidate> candidates;
     /** List of file paths to process. */
     protected ArrayList<String> fileNames;
-    /** String storing the type of election (PV, STV, or MV) */
+    /** String storing the type of election (PV, code.STV, or code.MV) */
     protected String electionType;
     /** Number of seats to fill in the election */
     protected int numSeats;
 
     /**
-     * Create a new CSVProcessor. Lists are initialized empty.
+     * Create a new code.CSVProcessor. Lists are initialized empty.
      */
     public CSVProcessor() {
         this.ballots = new ArrayList<>();
@@ -44,7 +44,7 @@ public class CSVProcessor {
 
     /**
      * Get the list of parsed ballots.
-     * @return modifiable list of Ballot objects parsed so far
+     * @return modifiable list of code.Ballot objects parsed so far
      */
     public ArrayList<Ballot> getBallotList() {
         return ballots;
@@ -52,7 +52,7 @@ public class CSVProcessor {
 
     /**
      * Get the list of parsed candidates.
-     * @return modifiable list of Candidate objects parsed so far
+     * @return modifiable list of code.Candidate objects parsed so far
      */
     public ArrayList<Candidate> getCandidates() {
         return candidates;
@@ -92,7 +92,7 @@ public class CSVProcessor {
     }
 
     /**
-     * Get Election Type
+     * Get code.Election Type
      */
     public String getElectionType() {
         return electionType;
@@ -129,8 +129,8 @@ public class CSVProcessor {
 
         if (electionType == null ||
             !(electionType.equals("PV") ||
-              electionType.equals("STV") ||
-              electionType.equals("MV"))) {
+              electionType.equals("code.STV") ||
+              electionType.equals("code.MV"))) {
             throw new IllegalArgumentException(
                 "Invalid or missing election type in file: " + fileName
             );
@@ -156,7 +156,7 @@ public class CSVProcessor {
             line = line.trim();
             if (line.isEmpty()) continue;
 
-            if (electionType.equals("MV")) {
+            if (electionType.equals("code.MV")) {
                 parseMunicipalBallotLine(line);
             } else {
                 parseBallotLine(line);
@@ -229,8 +229,8 @@ public class CSVProcessor {
     }
 
     /**
-     * Process a ballot line from the CSV file and add a Ballot object. This function works
-     * only for STV and PV elections.
+     * Process a ballot line from the CSV file and add a code.Ballot object. This function works
+     * only for code.STV and PV elections.
      */
     private void parseBallotLine(String line) {
         String[] cells = line.split(",", -1);
@@ -262,7 +262,7 @@ public class CSVProcessor {
     }
 
     /**
-     * Processes ballot lines for MV elections.
+     * Processes ballot lines for code.MV elections.
      */
     private void parseMunicipalBallotLine(String line) {
         String[] cells = line.split(",", -1);

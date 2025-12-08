@@ -62,7 +62,7 @@ public class TieBreakerTest {
     private List<Candidate> electionCandidates(int count) {
         List<Candidate> cands = new ArrayList<>();
         for (int i = 0; i < count; i++) {
-            cands.add(new Candidate(i, "Party" + i, "Candidate" + i));
+            cands.add(new Candidate(i, "Party" + i, "code.Candidate" + i));
         }
         return cands;
     }

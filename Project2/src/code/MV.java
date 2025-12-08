@@ -1,14 +1,14 @@
 import java.util.*;
 
 /**
- * The MV class implements the Municipal Voting (MV) election algorithm.
+ * The code.MV class implements the Municipal Voting (code.MV) election algorithm.
  * 
  * Municipal Voting is a non-ranked, multi-winner election system where each voter
  * may cast a vote (marked as a "1" in the ballot) for up to the number of available seats.
  * Each "1" represents one approval vote for the corresponding candidate. A ballot may contain
  * multiple "1"s, meaning the voter selected multiple candidates.
  *
- * MV determines winners based on simple plurality: the candidates with the highest number of
+ * code.MV determines winners based on simple plurality: the candidates with the highest number of
  * total votes (number of "1"s received) win the available seats. 
  */
 public class MV extends Election {
@@ -20,7 +20,7 @@ public class MV extends Election {
     private int total_votes;
 
     /**
-     * Constructs a Municipal Voting (MV) election.
+     * Constructs a Municipal Voting (code.MV) election.
      *
      * @param candidates the list of candidate objects participating in the election
      * @param ballots    the list of ballots read from input files
@@ -28,14 +28,14 @@ public class MV extends Election {
      * @param fileNum    number of files used
      */
     public MV(List<Candidate> candidates, List<Ballot> ballots, int numSeats, int fileNum) { 
-        super(candidates, ballots, numSeats, false, "MV", fileNum);
+        super(candidates, ballots, numSeats, false, "code.MV", fileNum);
         total_votes = 0;
     }
 
     /**
      * Counts all votes in the election by examining each ballot.
      * 
-     * MV ballots consist of a list of integers where a value of 1 means
+     * code.MV ballots consist of a list of integers where a value of 1 means
      * that the voter selected the corresponding candidate. Each "1" counts 
      * as one vote for that candidate. A ballot may contain multiple "1"s.
      * 
@@ -91,7 +91,7 @@ public class MV extends Election {
     @Override
     public void displayResults() { 
         //Display results
-        System.out.println("Type of Election: MV (Municipal Voting)");
+        System.out.println("Type of code.Election: code.MV (Municipal Voting)");
         System.out.println("Number of Seats: " + numSeats);
         System.out.println("Number of Files: " + fileNum);
         System.out.println("Total Number of ballots: " + ballots.size());
@@ -110,7 +110,7 @@ public class MV extends Election {
 
     /**
      * Prints each candidate’s vote statistics, including:
-     *   - Candidate name
+     *   - code.Candidate name
      *   - Total votes received
      *   - Percentage of all votes cast
      */
@@ -122,8 +122,8 @@ public class MV extends Election {
     }
 
     /**
-     * Runs the full MV election process:
-     *   1. Count all votes using MV ballot rules.
+     * Runs the full code.MV election process:
+     *   1. Count all votes using code.MV ballot rules.
      *   2. Sort candidates in descending order by vote count.
      *   3. Select winners until all seats are filled:
      *        - If the next candidate has a unique vote count, they are elected.

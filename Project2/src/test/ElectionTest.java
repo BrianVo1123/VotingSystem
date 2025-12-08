@@ -49,11 +49,11 @@ public class ElectionTest {
 
     @Test
     public void testingGetters() {
-        assertEquals("Candidate list size should be 4", 4, election.getCandidates().size());
-        assertEquals("Ballot list size should be 3", 3, election.getBallots().size());
+        assertEquals("code.Candidate list size should be 4", 4, election.getCandidates().size());
+        assertEquals("code.Ballot list size should be 3", 3, election.getBallots().size());
         assertEquals("Number of seats should be 2", 2, election.getNumSeats());
         assertTrue("Shuffle should be enabled", election.isShuffleEnabled());
-        assertEquals("Election type should be Fake", "Fake", election.getElectionType());
+        assertEquals("code.Election type should be Fake", "Fake", election.getElectionType());
     }
     
     @Test

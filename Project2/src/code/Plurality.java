@@ -1,6 +1,6 @@
 import java.util.*;
 /**
- *  File Name: Plurality.java
+ *  File Name: code.Plurality.java
  *  Description: This class executing plurality algorithm.
  *  Author : Brian Vo 
  *  
@@ -8,13 +8,13 @@ import java.util.*;
 public class Plurality extends Election { 
     
     /**
-     * Constructs a new Plurality election
+     * Constructs a new code.Plurality election
      * @param candidates List of candidates
      * @param ballots List of ballots
      * @param numSeats Number of seats available
      */
     public Plurality(List<Candidate> candidates, List<Ballot> ballots, int numSeats, int fileNum) { 
-        super(candidates, ballots, numSeats, false, "Plurality", fileNum);
+        super(candidates, ballots, numSeats, false, "code.Plurality", fileNum);
     }
     /**
      *  Counts the votes for each candidate based on the first preference on each ballot.

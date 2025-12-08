@@ -17,7 +17,7 @@ public class BallotTest {
         List<Integer> rankings = Arrays.asList(1,0,0);
         Ballot ballot = new Ballot(rankings);
         Ballot.resetCount();
-        assertEquals("Ballot ID should be 0 after reset", 0, ballot.getBallotID());
+        assertEquals("code.Ballot ID should be 0 after reset", 0, ballot.getBallotID());
     }
 
     @Test
@@ -25,7 +25,7 @@ public class BallotTest {
         List<Integer> rankings = Arrays.asList(1, 0, 0);
         Ballot ballot = new Ballot(rankings);
 
-        assertEquals("Ballot rankings should match input", rankings, ballot.getRankings());
+        assertEquals("code.Ballot rankings should match input", rankings, ballot.getRankings());
         assertEquals("First ballot ID should be 0", 0, ballot.getBallotID());
         assertEquals("First shuffle ID should match ballot ID", 0, ballot.getShuffleID());
         assertEquals("Initial current preference index should be -1", -1, ballot.getCurrentPreferenceIndex());

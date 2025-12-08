@@ -3,14 +3,14 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * File Name: TieBreaker.java
+ * File Name: code.TieBreaker.java
  * Description: This class is responsible for executing an electronic "fair coin toss"
  * that will determine a winner in the case of a tie.
  * Author: Najma Mahamud, and Adam Holden
  */
 public class TieBreaker {
     /**
-     * Plurality elections' tie breaker.
+     * code.Plurality elections' tie breaker.
      * When tie occurs, the system resolves it via electronic random selection.
      * @param tiedCandidates A list of tied candidates
      * @param numWinners The number of winners that should be selected from the tie
@@ -27,10 +27,10 @@ public class TieBreaker {
     }
 
      /**
-     * STV elections' tie breaker.
+     * code.STV elections' tie breaker.
      * Eliminates candidate who received the last ballot.
      * @param tiedCandidates List of tied candidates
-     * @return Candidate who should be eliminated according to last ballot rule
+     * @return code.Candidate who should be eliminated according to last ballot rule
      */
     public static Candidate stvTieDecider(List<Candidate> tiedCandidates) {
         if (tiedCandidates == null || tiedCandidates.isEmpty()) {

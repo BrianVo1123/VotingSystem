@@ -1,8 +1,4 @@
 //import com.formdev.flatlaf.*;
-
-
-
-
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.text.SimpleAttributeSet;
@@ -10,11 +6,9 @@ import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 import java.awt.*;
 import java.awt.event.*;
-import java.beans.PropertyChangeListener;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.PrintStream;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -23,10 +17,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 
-
-
 /**
-* File Name: UserGUI
+* File Name: code.UserGUI
 * Description: This class acts as the facade, gathering user input, passing it between processing classes, and displaying output.
 * Author: Adam Holden
 */
@@ -40,8 +32,6 @@ public class UserGUI implements ActionListener {
   private final JTextPane output;
 
 
-
-
   private final JFileChooser exportChooser;
   private VarHolder<Boolean> useFiles = new VarHolder<>(false);
   private final InputToggler useFileToggler = new InputToggler(useFiles);
@@ -50,7 +40,7 @@ public class UserGUI implements ActionListener {
 
   private final JMenuBar menuBar;
   private final HelpListener helpListener;
-  // private final TextListener csvListener;
+  // private final code.TextListener csvListener;
   private final TextListener seatsListener;
   private final WindowSizer windowSizer;
 
@@ -264,9 +254,9 @@ public class UserGUI implements ActionListener {
 //        toggleShuffleButton.setBounds(5, 70, 390, 20);
       toggleShuffleButton.setBounds(135, 110, 125, 20);
 
-      Label typeSelectorLabel = new Label("Election Type");
+      Label typeSelectorLabel = new Label("code.Election Type");
       typeSelectorLabel.setBounds(5,95,125,10);
-      String[] items = {"Choose...","STV", "Plurality","MV"};
+      String[] items = {"Choose...","code.STV", "code.Plurality","code.MV"};
       this.typeSelector = new JComboBox<>(items);
       typeSelector.setBounds(5,110,125,20);
 
@@ -369,7 +359,7 @@ public class UserGUI implements ActionListener {
           }
           exportChooser.setDialogTitle("Save Exported Data");
           exportChooser.setSelectedFile(new File(
-                  election.getElectionType() + "Election" +
+                  election.getElectionType() + "code.Election" +
                           java.time.ZonedDateTime.now().getDayOfMonth() + "-" +
                           java.time.ZonedDateTime.now().getMonthValue() + "-" +
                           java.time.ZonedDateTime.now().getYear() + ".txt"
@@ -404,17 +394,17 @@ public class UserGUI implements ActionListener {
                   help.addLine(", This must be an integer greater than zero");
                   help.addLine("(eg: '4')\n");
                   help.addString("Additionally, you must provide an election type via the dropdown menu");
-                  help.addLine(", This will be either STV or Plurality\n\n");
+                  help.addLine(", This will be either code.STV or code.Plurality\n\n");
                   help.addLine("------Options:-----\n");
                   help.addString("Press the 'toggle shuffle' button to toggle shuffle");
                   help.addString(". By default shuffle is on/true, and pressing the button will switch between on & off,");
                   help.addLine(" this will be displayed by the label on the button\n\n");
-                  help.addLine("-- STV vs Plurality --\n");
-                  help.addLine("STV and Plurality are the two election types our system supports\n");
-                  help.addString("Plurality is very simple, for n seats the n candidates with the most votes wins");
-                  help.addLine(", in Plurality, each voter only gets to vote for one candidate\n");
-                  help.addString("STV is ranked choice voting, where each voter gets to rank candidates by their preference");
-                  help.addString(". In STV, we calculate a 'droop quota' where if a candidate has that many votes they win a seat");
+                  help.addLine("-- code.STV vs code.Plurality --\n");
+                  help.addLine("code.STV and code.Plurality are the two election types our system supports\n");
+                  help.addString("code.Plurality is very simple, for n seats the n candidates with the most votes wins");
+                  help.addLine(", in code.Plurality, each voter only gets to vote for one candidate\n");
+                  help.addString("code.STV is ranked choice voting, where each voter gets to rank candidates by their preference");
+                  help.addString(". In code.STV, we calculate a 'droop quota' where if a candidate has that many votes they win a seat");
                   help.addString(", if no candidate hits the droop quota, the candidate with the least votes is eliminated,");
                   help.addString(", and the votes they had go to the next highest ranked candidate on the corresponding ballot");
                   help.addLine("and this continues until all seats have been filled\n\n");
@@ -499,13 +489,13 @@ public class UserGUI implements ActionListener {
       } else {
           this.println("Successfully sent report!");
       }
-      if(election.electionType.equals("STV")){
+      if(election.electionType.equals("code.STV")){
           String ballotPath = path.substring(0,Math.max(path.lastIndexOf("\\"), path.lastIndexOf("/"))+1);
           ballotPath += "STVBallotErrors" +
                   java.time.ZonedDateTime.now().getDayOfMonth() + "-" +
                   java.time.ZonedDateTime.now().getMonthValue() + "-" +
                   java.time.ZonedDateTime.now().getYear() + ".txt";
-          this.println("Sending Ballot Errors to: " + Path.of(ballotPath).toAbsolutePath().toString());
+          this.println("Sending code.Ballot Errors to: " + Path.of(ballotPath).toAbsolutePath().toString());
           rg.sendBallotReport(ballotPath);
       }
   }
@@ -539,7 +529,7 @@ public class UserGUI implements ActionListener {
       int numSeats = this.useFiles.getValue() ? processor.getNumSeats() : Integer.parseInt(this.numSeatsInput.getText());
       Election election;
       String electionType = this.useFiles.getValue() ? processor.getElectionType() : this.typeSelector.getSelectedItem().toString();
-      if(electionType.equals("STV")){
+      if(electionType.equals("code.STV")){
           election = new STV(
                   candidates,
                   ballots,
@@ -547,7 +537,7 @@ public class UserGUI implements ActionListener {
                   shuffle.getValue(),
                   processor.getNumFiles()
           );
-      } else if(electionType.equals("MV")) {
+      } else if(electionType.equals("code.MV")) {
           election = new MV(
                   candidates,
                   ballots,

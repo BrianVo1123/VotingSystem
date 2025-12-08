@@ -2,7 +2,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * File Name: Candidate.java
+ * File Name: code.Candidate.java
  * Description: Represents a candidate in an election.
  * Stores the candidate's name, party, current vote count and ballots assigned
  * to the candidate.
@@ -21,7 +21,7 @@ public class Candidate {
     private ArrayList<Ballot> assignedBallots;
 
     /**
-     * Construct a Candidate.
+     * Construct a code.Candidate.
      * @param candidateID unique number for this candidate
      * @param party party or affiliation (may be empty)
      * @param name candidate display name
@@ -68,7 +68,7 @@ public class Candidate {
 
     /**
      * Add a ballot to this candidate's assigned ballots.
-     * @param b Ballot to assign
+     * @param b code.Ballot to assign
      */
     public void addBallot(Ballot b) {
         assignedBallots.add(b);
