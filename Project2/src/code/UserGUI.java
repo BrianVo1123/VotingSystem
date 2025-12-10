@@ -503,21 +503,22 @@ public class UserGUI implements ActionListener {
       if(!this.validateInputs()){
           return null;
       }
-      CSVProcessor processor = getCSVProcessor();
-      Election election = getElection(processor);
-
-
-
-
-      PrintStream originalOut = System.out;
-      ByteArrayOutputStream baos = new ByteArrayOutputStream();
-      PrintStream newOut = new PrintStream(baos);
-      System.setOut(newOut);
-      election.displayResults();
-      System.setOut(originalOut);
-      this.println("-----------------");
-      this.println(baos.toString());
-      return election;
+      try {
+          CSVProcessor processor = getCSVProcessor();
+          Election election = getElection(processor);
+          PrintStream originalOut = System.out;
+          ByteArrayOutputStream baos = new ByteArrayOutputStream();
+          PrintStream newOut = new PrintStream(baos);
+          System.setOut(newOut);
+          election.displayResults();
+          System.setOut(originalOut);
+          this.println("-----------------");
+          this.println(baos.toString());
+          return election;
+      } catch (Exception e){
+          this.sendError(e.toString());
+          return null;
+      }
   }
 
 
