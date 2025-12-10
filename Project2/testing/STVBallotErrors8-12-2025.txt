@@ -1,1 +1,1 @@
-code.Ballot id: 0, Rankings: 0, 2
+Ballot id: 0, Rankings: 0, 2

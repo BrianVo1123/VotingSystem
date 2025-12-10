@@ -1,4 +1,4 @@
-code.Plurality election
+Plurality election
 2025-12-08 | 15:58:52.5245453
 Candidates:
 [Ahmed, Independent], [Shana, Green]

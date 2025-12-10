@@ -3,16 +3,16 @@
 ## Structure
 
 - `testing/` - Contains test classes and resources
-  - `test.CandidateTest.java` - Unit tests for code.Candidate class
-  - `test.CSVProcessorTest.java` - Unit tests for code.CSVProcessor class
+  - `CandidateTest.java` - Unit tests for code.Candidate class
+  - `CSVProcessorTest.java` - Unit tests for code.CSVProcessor class
   - `stv_sample.csv` - Sample code.STV election file for testing
   - `plurality_sample.csv` - Sample plurality election file for testing
-  - `test.BallotTest.java` - Unit tests for code.Ballot class
-  - `test.PluralityTest.java` - Unit test for code.Plurality class
-  - `test.STVTest.java` - Unit tests for code.STV election class
-  - `test.TieBreakerTest.java` - Unit tests for tie-breaker logic in elections
-  - `test.ElectionTest.java` - Unit tests for general code.Election class functionality
-  - `test.MVTest.java` - Unit tests for the code.MV election class
+  - `BallotTest.java` - Unit tests for code.Ballot class
+  - `PluralityTest.java` - Unit test for code.Plurality class
+  - `STVTest.java` - Unit tests for code.STV election class
+  - `TieBreakerTest.java` - Unit tests for tie-breaker logic in elections
+  - `ElectionTest.java` - Unit tests for general code.Election class functionality
+  - `MVTest.java` - Unit tests for the code.MV election class
 
 ## Running Tests
 
@@ -26,20 +26,20 @@ javac -cp .:junit-4.XX.jar Project2/src/*.java Project2/testing/*.java
 3. Run the tests:
 
 ```bash
-java -cp .:junit-4.XX.jar org.junit.runner.JUnitCore test.CandidateTest test.CSVProcessorTest test.BallotTest test.PluralityTest
+java -cp .:junit-4.XX.jar org.junit.runner.JUnitCore CandidateTest CSVProcessorTest BallotTest PluralityTest
 ```
 
 Replace `junit-4.XX.jar` with your actual JUnit JAR file path.
 
 ## Test Coverage
 
-### test.CandidateTest
+### CandidateTest
 
 - Basic constructor and getter verification
 - Empty party handling
 - Party names with spaces
 
-### test.CSVProcessorTest
+### CSVProcessorTest
 
 - code.STV format parsing
 - code.Plurality format parsing
@@ -78,12 +78,12 @@ Replace `junit-4.XX.jar` with your actual JUnit JAR file path.
 - Test code.STV tie-breaker handles empty input correctly
 - Test code.STV tie-breaker correctly identifies candidate to eliminate based on last ballot received
 
-### test.ElectionTest
+### ElectionTest
 - Basic constructor and getter verification
 - Running election fills elected and non-elected lists correctly based on seat count
 - Basic Test to check elected and non-elected lists post election run
 
-### test.MVTest
+### MVTest
 - Check that vote counts for all candidates and total votes are accurate
 - Verify that the correct number of winners are elected
 - Confirm that sorted candidates ordered by decreasing vote count
